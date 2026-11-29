@@ -6,7 +6,110 @@
 chunk_id: 389a01ab0cc82040dfe172f94d1af720-004
 file: 389a01ab0cc82040dfe172f94d1af720.pdf
 pages: 16-21
-annotator: ''
-done: false
-entities: []
-relations: []
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Concept
+  name: Кластеризація
+- type: Concept
+  name: Ланцюжок міркувань (CoT)
+- type: Concept
+  name: Людські цінності
+- type: Concept
+  name: Людиноцентричний ШІ
+- type: Concept
+  name: Людина в циклі
+- type: Concept
+  name: Людина над циклом
+- type: Concept
+  name: Людина поза циклом
+- type: Concept
+  name: Машинне навчання
+- type: Concept
+  name: Машинне навчання з протидією
+- type: Concept
+  name: Міра F1
+- type: Concept
+  name: Модель
+- type: Concept
+  name: Мовна модель
+- type: Concept
+  name: Метадані
+- type: Concept
+  name: Надійність
+- type: Concept
+  name: Набір даних
+- type: Concept
+  name: Навчання без учителя
+- type: Concept
+  name: Навчання з підкріпленням
+- type: Concept
+  name: Навчання з учителем
+- type: Concept
+  name: Напівструктуровані дані
+- type: Concept
+  name: Наука про дані
+relations:
+- type: RELATED_TO
+  from: Кластеризація
+  to: Машинне навчання
+- type: RELATED_TO
+  from: Кластеризація
+  to: Навчання без учителя
+- type: RELATED_TO
+  from: Ланцюжок міркувань (CoT)
+  to: Мовна модель
+- type: RELATED_TO
+  from: Людські цінності
+  to: Людиноцентричний ШІ
+- type: DEPENDS_ON
+  from: Людиноцентричний ШІ
+  to: Людські цінності
+- type: RELATED_TO
+  from: Людина в циклі
+  to: Людина над циклом
+- type: RELATED_TO
+  from: Людина в циклі
+  to: Людина поза циклом
+- type: RELATED_TO
+  from: Людина над циклом
+  to: Людина поза циклом
+- type: RELATED_TO
+  from: Машинне навчання з протидією
+  to: Машинне навчання
+- type: RELATED_TO
+  from: Модель
+  to: Машинне навчання
+- type: IS_A
+  from: Мовна модель
+  to: Модель
+- type: RELATED_TO
+  from: Метадані
+  to: Набір даних
+- type: RELATED_TO
+  from: Метадані
+  to: Напівструктуровані дані
+- type: RELATED_TO
+  from: Набір даних
+  to: Машинне навчання
+- type: RELATED_TO
+  from: Набір даних
+  to: Напівструктуровані дані
+- type: IS_A
+  from: Навчання без учителя
+  to: Машинне навчання
+- type: IS_A
+  from: Навчання з підкріпленням
+  to: Машинне навчання
+- type: IS_A
+  from: Навчання з учителем
+  to: Машинне навчання
+- type: RELATED_TO
+  from: Навчання без учителя
+  to: Навчання з підкріпленням
+- type: RELATED_TO
+  from: Навчання без учителя
+  to: Навчання з учителем
+- type: RELATED_TO
+  from: Навчання з підкріпленням
+  to: Навчання з учителем

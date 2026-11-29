@@ -6,7 +6,50 @@
 chunk_id: 389a01ab0cc82040dfe172f94d1af720-001
 file: 389a01ab0cc82040dfe172f94d1af720.pdf
 pages: 1-6
-annotator: ''
-done: false
-entities: []
-relations: []
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Concept
+  name: Автономність
+- type: Concept
+  name: Автоматизоване прийняття рішень
+- type: Concept
+  name: Автоматичне прийняття рішень
+- type: Concept
+  name: Автоматичне машинне навчання (AutoML)
+- type: Concept
+  name: Агент
+- type: Concept
+  name: Адаптивність
+- type: Concept
+  name: Аугментація даних
+- type: Concept
+  name: Аудитоспроможність
+relations:
+- type: RELATED_TO
+  from: Автономність
+  to: Автоматизоване прийняття рішень
+- type: RELATED_TO
+  from: Автономність
+  to: Автоматичне прийняття рішень
+- type: RELATED_TO
+  from: Автономність
+  to: Агент
+- type: RELATED_TO
+  from: Автономність
+  to: Адаптивність
+- type: RELATED_TO
+  from: Автономність
+  to: Аудитоспроможність
+- type: RELATED_TO
+  from: Автоматизоване прийняття рішень
+  to: Автоматичне прийняття рішень
+- type: RELATED_TO
+  from: Автоматизоване прийняття рішень
+  to: Агент
+- type: RELATED_TO
+  from: Автоматичне прийняття рішень
+  to: Агент
+- type: RELATED_TO
+  from: Адаптивність
+  to: Аудитоспроможність

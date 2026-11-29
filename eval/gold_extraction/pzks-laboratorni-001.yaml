@@ -6,7 +6,35 @@
 chunk_id: pzks-laboratorni-001
 file: PZKS-лабораторні.docx
 pages: 1-6
-annotator: ''
-done: false
-entities: []
-relations: []
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Concept
+  name: Паралельна комп'ютерна система (ПКС)
+- type: Concept
+  name: Компіляція
+- type: Concept
+  name: Лексичний аналізатор
+- type: Concept
+  name: Синтаксичний аналізатор
+- type: Concept
+  name: Семантичний аналізатор
+- type: Concept
+  name: Генерація коду
+- type: Concept
+  name: Розпаралелювання обчислень
+- type: Concept
+  name: Дрібнозернистий паралелізм
+relations:
+- type: RELATED_TO
+  from: Лексичний аналізатор
+  to: Компіляція
+- type: RELATED_TO
+  from: Синтаксичний аналізатор
+  to: Компіляція
+- type: RELATED_TO
+  from: Семантичний аналізатор
+  to: Компіляція
+- type: RELATED_TO
+  from: Генерація коду
+  to: Компіляція

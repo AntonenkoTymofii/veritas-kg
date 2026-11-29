@@ -6,7 +6,86 @@
 chunk_id: dodatkova-informatsiia-po-pzks-2026-002
 file: Додаткова інформація по ПЗКС-2026.docx
 pages: 4-7
-annotator: ''
-done: false
-entities: []
-relations: []
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Topic
+  name: Функції розподілених ОС
+- type: Topic
+  name: Планування та організація паралельних процесів
+- type: Topic
+  name: Класифікація методів і задач планування
+- type: Concept
+  name: Статично розподілена конфігурація ОС
+- type: Concept
+  name: Розподілена ОС
+- type: Concept
+  name: Розподіл ресурсів
+- type: Concept
+  name: Планування
+- type: Concept
+  name: Диспетчеризація
+- type: Concept
+  name: Призначення
+- type: Concept
+  name: Відображення
+- type: Concept
+  name: Теорія розкладу
+- type: Concept
+  name: Статичне планування
+- type: Concept
+  name: Динамічне планування
+- type: Tool
+  name: Helios
+relations:
+- type: PART_OF
+  from: Класифікація методів і задач планування
+  to: Планування та організація паралельних процесів
+- type: INTRODUCES
+  from: Функції розподілених ОС
+  to: Розподілена ОС
+- type: INTRODUCES
+  from: Планування та організація паралельних процесів
+  to: Розподіл ресурсів
+- type: INTRODUCES
+  from: Планування та організація паралельних процесів
+  to: Планування
+- type: INTRODUCES
+  from: Планування та організація паралельних процесів
+  to: Диспетчеризація
+- type: INTRODUCES
+  from: Планування та організація паралельних процесів
+  to: Призначення
+- type: INTRODUCES
+  from: Планування та організація паралельних процесів
+  to: Відображення
+- type: INTRODUCES
+  from: Планування та організація паралельних процесів
+  to: Теорія розкладу
+- type: INTRODUCES
+  from: Класифікація методів і задач планування
+  to: Статичне планування
+- type: INTRODUCES
+  from: Класифікація методів і задач планування
+  to: Динамічне планування
+- type: RELATED_TO
+  from: Розподіл ресурсів
+  to: Планування
+- type: RELATED_TO
+  from: Розподіл ресурсів
+  to: Диспетчеризація
+- type: RELATED_TO
+  from: Відображення
+  to: Планування
+- type: DEPENDS_ON
+  from: Планування
+  to: Теорія розкладу
+- type: DEPENDS_ON
+  from: Диспетчеризація
+  to: Теорія розкладу
+- type: IS_A
+  from: Статичне планування
+  to: Планування
+- type: IS_A
+  from: Динамічне планування
+  to: Планування

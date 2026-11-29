@@ -6,7 +6,83 @@
 chunk_id: lab-2-003
 file: Lab_2.pdf
 pages: 9-15
-annotator: ''
-done: false
-entities: []
-relations: []
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Lab
+  name: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
+- type: Topic
+  name: Налаштування статичного MPLS з маршрутизатора r1 на маршрутизатор r2
+- type: Topic
+  name: Відправка лейблів
+- type: Tool
+  name: MPLS
+- type: Tool
+  name: zebra
+- type: Tool
+  name: vtysh
+- type: Tool
+  name: staticd
+- type: Tool
+  name: TCP/IP
+- type: Tool
+  name: ifconfig
+- type: Tool
+  name: route
+- type: Concept
+  name: Таблиця маршрутизації
+- type: Concept
+  name: Статична маршрутизація
+- type: Concept
+  name: Статичний MPLS
+- type: Concept
+  name: Шлюз за замовчуванням
+relations:
+- type: USES
+  from: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
+  to: MPLS
+- type: USES
+  from: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
+  to: zebra
+- type: USES
+  from: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
+  to: vtysh
+- type: USES
+  from: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
+  to: staticd
+- type: USES
+  from: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
+  to: ifconfig
+- type: USES
+  from: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
+  to: route
+- type: PRACTICES
+  from: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
+  to: Налаштування статичного MPLS з маршрутизатора r1 на маршрутизатор r2
+- type: PRACTICES
+  from: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
+  to: Статичний MPLS
+- type: PRACTICES
+  from: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
+  to: Статична маршрутизація
+- type: PART_OF
+  from: Відправка лейблів
+  to: Налаштування статичного MPLS з маршрутизатора r1 на маршрутизатор r2
+- type: USES
+  from: Налаштування статичного MPLS з маршрутизатора r1 на маршрутизатор r2
+  to: MPLS
+- type: USES
+  from: Відправка лейблів
+  to: staticd
+- type: USES
+  from: Відправка лейблів
+  to: vtysh
+- type: INTRODUCES
+  from: Налаштування статичного MPLS з маршрутизатора r1 на маршрутизатор r2
+  to: Статичний MPLS
+- type: INTRODUCES
+  from: Відправка лейблів
+  to: Статична маршрутизація
+- type: USES
+  from: Статичний MPLS
+  to: MPLS

@@ -6,7 +6,65 @@
 chunk_id: lab-1-002
 file: Lab_1.pdf
 pages: 6-12
-annotator: ''
-done: false
-entities: []
-relations: []
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Lab
+  name: 'Лабораторна робота 1: Знайомство з Mininet'
+- type: Topic
+  name: Перевірка підключення
+- type: Topic
+  name: Створення і імітація мережі в Mininet за допомогою графічного інтерфейсу
+- type: Topic
+  name: Побудова топології мережі
+- type: Tool
+  name: Mininet
+- type: Tool
+  name: MiniEdit
+- type: Tool
+  name: ICMP
+- type: Tool
+  name: ping
+- type: Tool
+  name: ifconfig
+- type: Concept
+  name: Контролер
+- type: Concept
+  name: Інтерфейс зворотного зв'язку
+relations:
+- type: USES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: Mininet
+- type: USES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: MiniEdit
+- type: USES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: ping
+- type: USES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: ifconfig
+- type: PRACTICES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: Перевірка підключення
+- type: PRACTICES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: Створення і імітація мережі в Mininet за допомогою графічного інтерфейсу
+- type: PRACTICES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: Побудова топології мережі
+- type: PART_OF
+  from: Побудова топології мережі
+  to: Створення і імітація мережі в Mininet за допомогою графічного інтерфейсу
+- type: USES
+  from: Перевірка підключення
+  to: ping
+- type: USES
+  from: Перевірка підключення
+  to: ICMP
+- type: USES
+  from: Створення і імітація мережі в Mininet за допомогою графічного інтерфейсу
+  to: MiniEdit
+- type: USES
+  from: Побудова топології мережі
+  to: MiniEdit

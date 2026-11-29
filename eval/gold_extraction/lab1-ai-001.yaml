@@ -6,7 +6,36 @@
 chunk_id: lab1-ai-001
 file: lab1-ai.pdf
 pages: 1-3
-annotator: ''
-done: false
-entities: []
-relations: []
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Lab
+  name: 'ПР 1: Лінійна регресія'
+- type: Concept
+  name: Лінійна регресія
+- type: Concept
+  name: Машинне навчання
+- type: Concept
+  name: Алгоритм машинного навчання
+- type: Concept
+  name: Нейронна мережа
+- type: Concept
+  name: Алгоритм
+- type: Concept
+  name: Класичне програмування
+relations:
+- type: PRACTICES
+  from: 'ПР 1: Лінійна регресія'
+  to: Лінійна регресія
+- type: IS_A
+  from: Лінійна регресія
+  to: Алгоритм машинного навчання
+- type: DEPENDS_ON
+  from: Нейронна мережа
+  to: Лінійна регресія
+- type: RELATED_TO
+  from: Класичне програмування
+  to: Машинне навчання
+- type: RELATED_TO
+  from: Алгоритм машинного навчання
+  to: Машинне навчання

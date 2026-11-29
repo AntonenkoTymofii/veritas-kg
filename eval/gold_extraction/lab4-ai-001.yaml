@@ -6,7 +6,29 @@
 chunk_id: lab4-ai-001
 file: lab4-ai.pdf
 pages: 1-3
-annotator: ''
-done: false
-entities: []
-relations: []
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Lab
+  name: 'ПР 4: Розпізнавання жестів'
+- type: Concept
+  name: Нейронна мережа
+- type: Concept
+  name: Багатокласова класифікація
+- type: Tool
+  name: Kaggle
+- type: Tool
+  name: LaTeX
+relations:
+- type: PRACTICES
+  from: 'ПР 4: Розпізнавання жестів'
+  to: Нейронна мережа
+- type: PRACTICES
+  from: 'ПР 4: Розпізнавання жестів'
+  to: Багатокласова класифікація
+- type: USES
+  from: 'ПР 4: Розпізнавання жестів'
+  to: Kaggle
+- type: USES
+  from: 'ПР 4: Розпізнавання жестів'
+  to: LaTeX

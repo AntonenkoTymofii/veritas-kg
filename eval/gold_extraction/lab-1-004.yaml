@@ -6,7 +6,60 @@
 chunk_id: lab-1-004
 file: Lab_1.pdf
 pages: 18-23
-annotator: ''
-done: false
-entities: []
-relations: []
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Lab
+  name: 'Лабораторна робота 1: Знайомство з Mininet'
+- type: Topic
+  name: Налаштування інтерфейсу маршрутизатора
+- type: Topic
+  name: Перевірити конфігурацію маршрутизатора r1
+- type: Topic
+  name: Перевірте зв'язок між кінцевими хостами
+- type: Tool
+  name: zebra
+- type: Tool
+  name: vtysh
+- type: Tool
+  name: TCP/IP
+- type: Tool
+  name: ping
+- type: Tool
+  name: MiniEdit
+- type: Concept
+  name: Маршрутизатор
+relations:
+- type: USES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: zebra
+- type: USES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: vtysh
+- type: USES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: ping
+- type: USES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: MiniEdit
+- type: PRACTICES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: Налаштування інтерфейсу маршрутизатора
+- type: PRACTICES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: Перевірити конфігурацію маршрутизатора r1
+- type: PRACTICES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: Перевірте зв'язок між кінцевими хостами
+- type: PRACTICES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: Маршрутизатор
+- type: USES
+  from: Налаштування інтерфейсу маршрутизатора
+  to: zebra
+- type: USES
+  from: Налаштування інтерфейсу маршрутизатора
+  to: vtysh
+- type: USES
+  from: Перевірте зв'язок між кінцевими хостами
+  to: ping

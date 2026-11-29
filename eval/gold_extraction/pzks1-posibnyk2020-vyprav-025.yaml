@@ -6,7 +6,60 @@
 chunk_id: pzks1-posibnyk2020-vyprav-025
 file: ПЗКС1_посібник2020-виправ.docx
 pages: 82-87
-annotator: ''
-done: false
-entities: []
-relations: []
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Topic
+  name: Розбиття програми на асинхронні паралельні процеси
+- type: Topic
+  name: Розпаралелювання програм для КС, що керуються потоком даних (Dataflow)
+- type: Concept
+  name: Метод пірамід
+- type: Concept
+  name: Метод гамаків
+- type: Concept
+  name: Граф паралельної форми
+- type: Concept
+  name: Резерв часу
+- type: Concept
+  name: Ранній термін виконання
+- type: Concept
+  name: Пізній термін виконання
+- type: Concept
+  name: Об'єднання гілок
+- type: Concept
+  name: Евристичний алгоритм об'єднання гілок
+relations:
+- type: INTRODUCES
+  from: Розбиття програми на асинхронні паралельні процеси
+  to: Метод пірамід
+- type: INTRODUCES
+  from: Розбиття програми на асинхронні паралельні процеси
+  to: Метод гамаків
+- type: INTRODUCES
+  from: Розбиття програми на асинхронні паралельні процеси
+  to: Резерв часу
+- type: INTRODUCES
+  from: Розбиття програми на асинхронні паралельні процеси
+  to: Об'єднання гілок
+- type: INTRODUCES
+  from: Розбиття програми на асинхронні паралельні процеси
+  to: Евристичний алгоритм об'єднання гілок
+- type: RELATED_TO
+  from: Метод пірамід
+  to: Граф паралельної форми
+- type: RELATED_TO
+  from: Метод гамаків
+  to: Метод пірамід
+- type: DEPENDS_ON
+  from: Резерв часу
+  to: Ранній термін виконання
+- type: DEPENDS_ON
+  from: Резерв часу
+  to: Пізній термін виконання
+- type: DEPENDS_ON
+  from: Об'єднання гілок
+  to: Резерв часу
+- type: RELATED_TO
+  from: Евристичний алгоритм об'єднання гілок
+  to: Об'єднання гілок
