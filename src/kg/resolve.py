@@ -109,7 +109,14 @@ def embed_plausible(a: Name, b: Name) -> bool:
     Ембединги коротких назв однаково близькі для «Статичне/Динамічне планування»,
     тому сигнал приймається лише для (1) різних форм тих самих слів або
     (2) назв різними алфавітами (ймовірний переклад UA/EN).
+    Протилежності («перешкоджає» / «не перешкоджає») і назви з різними числами
+    («Норма ℓ1» / «Норма ℓ2») дублікатами не вважаються.
     """
+    words_a, words_b = (set(normalize(n.display).split()) for n in (a, b))
+    if ("не" in words_a) != ("не" in words_b):
+        return False
+    if re.findall(r"\d+", a.display) != re.findall(r"\d+", b.display):
+        return False
     if _stems(a.display) == _stems(b.display):
         return True
     scripts = {_script(a.display), _script(b.display)}

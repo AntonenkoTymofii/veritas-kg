@@ -47,6 +47,14 @@ def test_embedding_ignores_siblings_and_hyponyms():
         assert find_candidates(pair, {(0, 1): 0.95}) == []
 
 
+def test_embedding_ignores_negation_and_numbers():
+    negation = [n("Concept", "Залежність, що перешкоджає векторизації"),
+                n("Concept", "Залежність, що не перешкоджає векторизації")]
+    numbers = [n("Concept", "Норма ℓ1"), n("Concept", "Норма ℓ2")]
+    for pair in (negation, numbers):
+        assert find_candidates(pair, {(0, 1): 0.97}) == []
+
+
 def test_embedding_accepts_translation():
     names = [n("Concept", "Лінійна регресія"), n("Concept", "Linear regression")]
     assert find_candidates(names, {(0, 1): 0.9})[0]["evidence"][0]["reason"] == "embed"
