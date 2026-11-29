@@ -33,7 +33,7 @@ EVAL = config.ROOT / "eval"
 QUESTIONS = EVAL / "questions.yaml"
 RUNS = EVAL / "runs"
 REPORT = EVAL / "report.md"
-CONFIGS = ("A", "B", "C", "D")
+CONFIGS = ("A", "B0", "B", "C", "D")
 ABSTAIN = "в джерелах цього немає"
 MCP_TOOLS = ("mcp__veritas-kg__search_concepts,mcp__veritas-kg__get_neighbors,"
              "mcp__veritas-kg__get_source")
@@ -216,14 +216,20 @@ def answer_a(q: dict) -> dict:
     return call_llm(PROMPT_A.format(question=q["question"]), cwd=_NEUTRAL, args=NO_TOOLS)
 
 
-def retrieve_context(question: str, k: int = 5) -> tuple[str, list[str], float]:
-    from kg.db import get_driver
-    from kg.graph_read import search_chunks
+B_MODEL = "intfloat/multilingual-e5-large"   # обрано за recall@k (див. kg.retrieval і звіт)
+B_WINDOW = 120                                # слів у вікні; оцінка фрагмента — найкраще вікно
+B_TOP_K = 10
+
+
+def retrieve_context(question: str, k: int = B_TOP_K) -> tuple[str, list[str], float]:
+    """Контекст для B: k фрагментів з індексу вікон (kg.retrieval), повним текстом."""
+    from kg.retrieval import build_index
     start = time.time()
-    with get_driver() as driver:
-        hits = search_chunks(driver, question, k=k)
-    blocks = [f"[{h['chunk_id']}] ({h['file']}, с. {h['page']}–{h['page_end']})\n{h['text']}" for h in hits]
-    return "\n\n---\n\n".join(blocks), [h["chunk_id"] for h in hits], time.time() - start
+    chunks = chunk_index()
+    hits = build_index(B_MODEL, B_WINDOW).search(question, k)
+    blocks = [f"[{cid}] ({chunks[cid]['file']}, с. {chunks[cid]['page']}–{chunks[cid]['page_end']})\n"
+              f"{chunks[cid]['text']}" for cid, _ in hits]
+    return "\n\n---\n\n".join(blocks), [cid for cid, _ in hits], time.time() - start
 
 
 def answer_b(q: dict) -> dict:
@@ -297,6 +303,9 @@ def answer_all(configs=CONFIGS, day=None, workers: int = 3, only: set[str] | Non
         print(f"{cfg} {q['id']}: {result['seconds']} с{' ПОМИЛКА' if result.get('error') else ''}", flush=True)
 
     print(f"відповідей до отримання: {len(jobs)}")
+    if any(cfg == "B" for cfg, _, _ in jobs):     # індекс B будується один раз, до потоків
+        from kg.retrieval import build_index
+        build_index(B_MODEL, B_WINDOW)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         list(pool.map(work, jobs))
 
@@ -490,6 +499,7 @@ def compute_metrics(questions: list[dict], answers: dict, judged: dict) -> dict:
                   for t in ("factual", "multihop", "unanswerable")}
         groups["interdisciplinary"] = [score(j) for q, j, _, _ in rows if q.get("interdisciplinary")]
         groups["paraphrased"] = [score(j) for q, j, _, _ in rows if q.get("paraphrased")]
+        groups["new"] = [score(j) for q, j, _, _ in rows if q.get("author")]   # 10 питань незалежного автора
         halluc = [float(bool(j.get("hallucinated")) and not j.get("abstained")) for j in unanswerable]
         false_abstain = [float(bool(j.get("abstained"))) for j in answerable]
         cites = [c for *_, c in rows if c]
@@ -565,7 +575,7 @@ def source_chunks(q: dict, chunks: dict[str, dict]) -> list[str]:
 
 
 def coverage_and_b_audit(questions, answers, judged, chunks: dict[str, dict],
-                         extracted_dir: Path = config.EXTRACTED) -> dict:
+                         extracted_dir: Path = config.EXTRACTED, cfg: str = "B") -> dict:
     """Покриття: чи з фрагментів-джерел питань щось витягнуто в граф.
     Аудит B: чи потрапив фрагмент-джерело в 5 знайдених; помилки B — пропуск пошуку чи генерації."""
     with_entities = set()
@@ -577,9 +587,9 @@ def coverage_and_b_audit(questions, answers, judged, chunks: dict[str, dict],
         if q["type"] == "unanswerable":
             continue
         src = source_chunks(q, chunks)
-        b = answers.get(("B", q["id"]), {})
+        b = answers.get((cfg, q["id"]), {})
         retrieved = set(b.get("retrieved") or [])
-        jb = judged.get(("B", q["id"]), {}).get("judge")
+        jb = judged.get((cfg, q["id"]), {}).get("judge")
         rows.append({"id": q["id"], "sources": src,
                      "covered": bool(src) and all(s in with_entities for s in src),
                      "b_hit": bool(retrieved & set(src)),
@@ -629,7 +639,8 @@ def error_examples(questions, answers, judged, per_config: int = 3) -> dict[str,
     return result
 
 
-CONFIG_NAMES = {"A": "A: модель без джерел", "B": "B: RAG по фрагментах", "C": "C: граф + перевірка",
+CONFIG_NAMES = {"A": "A: модель без джерел", "B0": "B0: наївний RAG (MiniLM, top-5)",
+                "B": "B: RAG (e5-large, вікна, top-10)", "C": "C: граф + перевірка",
                 "D": "D: агент по фрагментах + перевірка"}
 
 
@@ -667,6 +678,7 @@ def render_report(metrics: dict, examples: dict, day: str, questions: list[dict]
         row(f"— багатокрокові ({nt['multihop']})", lambda m: _ci(m, "multihop", "type")),
         row(f"— міждисциплінарні ({nt['interdisciplinary']})", lambda m: _ci(m, "interdisciplinary", "type")),
         row(f"— перефразовані ({nt['paraphrased']})", lambda m: _ci(m, "paraphrased", "type")),
+        row(f"Нові питання незалежного автора, усі типи ({nt['new']})", lambda m: _ci(m, "new", "type")),
         row(f"Правильна відмова на «неможливих» ({nt['unanswerable']})", lambda m: _ci(m, "unanswerable", "type")),
         row("Частка галюцинацій на «неможливих»", lambda m: _ci(m, "hallucination")),
         row("Хибні відмови на питаннях з відповіддю", lambda m: _ci(m, "false_abstain")),
@@ -699,15 +711,18 @@ def render_report(metrics: dict, examples: dict, day: str, questions: list[dict]
                   f"{agreement['items']} відповідей, категорії 0 / 0,5 / 1); одностайних оцінок — "
                   f"{_pct(agreement['unanimous'])}. За конфігураціями: {by_cfg}.", ""]
     if coverage:
-        lines += ["## Покриття графа і аудит B", "",
-                  f"- Питань з відповіддю: {coverage['questions']}. Усі фрагменти-джерела мають витягнуті "
-                  f"сутності: {_pct(coverage['covered'])}"
-                  + (f" (не покрито: {', '.join(coverage['uncovered'])})" if coverage["uncovered"] else "") + ".",
-                  f"- B, recall@5 фрагментів-джерел: хоча б один — {_pct(coverage['b_recall_any'])}, "
-                  f"усі — {_pct(coverage['b_recall_all'])}.",
-                  f"- Помилки B (оцінка < 1): {coverage['b_errors']}; з них пошук не знайшов усіх джерел — "
-                  f"{coverage['b_errors_retrieval']}, джерела знайдено, але відповідь хибна — "
-                  f"{coverage['b_errors_generation']}.", ""]
+        first = next(iter(coverage.values()))
+        lines += ["## Покриття графа і аудит пошуку B", "",
+                  f"Питань з відповіддю: {first['questions']}. Усі фрагменти-джерела мають витягнуті сутності: "
+                  f"{_pct(first['covered'])}"
+                  + (f" (не покрито: {', '.join(first['uncovered'])})" if first["uncovered"] else "") + ".", "",
+                  "| | recall: хоча б одне джерело | recall: усі джерела | помилок (оцінка < 1) | "
+                  "з них пошук не знайшов усіх джерел | джерела знайдено, відповідь хибна |",
+                  "|---|---|---|---|---|---|"]
+        for c, cov in coverage.items():
+            lines.append(f"| {CONFIG_NAMES[c]} | {_pct(cov['b_recall_any'])} | {_pct(cov['b_recall_all'])} | "
+                         f"{cov['b_errors']} | {cov['b_errors_retrieval']} | {cov['b_errors_generation']} |")
+        lines.append("")
     lines += ["## Приклади помилок", ""]
     for cfg in cfgs:
         lines += [f"### {CONFIG_NAMES[cfg]}", ""]
@@ -725,9 +740,11 @@ def report(day=None) -> str:
     metrics = compute_metrics(questions, answers, judged)
     day = day or date.today().isoformat()
     pairs = {f"{a} − {b}": paired_difference(questions, judged, a, b)
-             for a, b in (("C", "D"), ("C", "B"), ("D", "B"), ("B", "A"))}
+             for a, b in (("C", "D"), ("C", "B"), ("D", "B"), ("B", "B0"), ("B", "A"))}
     agreement = judge_agreement(questions, judged)
-    coverage = coverage_and_b_audit(questions, answers, judged, chunk_index())
+    chunks = chunk_index()
+    coverage = {c: coverage_and_b_audit(questions, answers, judged, chunks, cfg=c) for c in ("B0", "B")
+                if any(k[0] == c for k in answers)}
     text = render_report(metrics, error_examples(questions, answers, judged), day, questions,
                          agreement, coverage, pairs)
     _save(run_dir(day) / "metrics.json", {"metrics": metrics, "pairs": pairs,
