@@ -237,7 +237,7 @@ def answer_b(q: dict) -> dict:
 
 
 def answer_c(q: dict) -> dict:
-    args = ["--tools", "Agent,Skill", "--allowedTools", f"{MCP_TOOLS},Agent,Skill"]
+    args = ["--tools", "Agent,Skill,ToolSearch", "--allowedTools", f"{MCP_TOOLS},Agent,Skill,ToolSearch"]
     return call_llm(f"/answer-with-sources {q['question']}", cwd=config.ROOT, args=args,
                     as_argument=True)
 
@@ -451,6 +451,27 @@ def render_report(metrics: dict, examples: dict, day: str, n_questions: int) -> 
     return "\n".join(lines)
 
 
+MANUAL = EVAL / "manual_check.md"
+
+
+def manual_sample(questions, answers, judged, n: int = 10, seed: int = 11) -> str:
+    """10 випадкових оцінок судді для ручної перевірки (конфігурація прихована)."""
+    qs = {q["id"]: q for q in questions}
+    keys = sorted(judged)
+    picked = random.Random(seed).sample(keys, min(n, len(keys)))
+    lines = ["# Ручна перевірка 10 оцінок судді", "",
+             "Поставте свою оцінку (1 / 0,5 / 0) у рядку «людина» і порівняйте з суддею. "
+             "Конфігурацію навмисно не показано.", ""]
+    for i, k in enumerate(picked, 1):
+        q = qs[k[1]]
+        lines += [f"## {i}. {k[1]} ({q['type']})", "", f"**Питання:** {q['question']}", "",
+                  f"**Еталон:** {q['reference']}", "",
+                  f"**Відповідь:** {answer_core(answers[k]['text'])}", "",
+                  f"**Суддя:** {judged[k]['judge'].get('correct')} — {judged[k]['judge'].get('reason', '')}", "",
+                  "**Людина:** ", ""]
+    return "\n".join(lines)
+
+
 def report(day=None) -> str:
     questions, answers, judged = _collect(day)
     metrics = compute_metrics(questions, answers, judged)
@@ -458,4 +479,6 @@ def report(day=None) -> str:
     text = render_report(metrics, error_examples(questions, answers, judged), day, len(questions))
     _save(run_dir(day) / "metrics.json", metrics)
     REPORT.write_text(text + "\n", encoding="utf-8")
+    if not MANUAL.exists():   # не перезаписувати, якщо людина вже почала перевірку
+        MANUAL.write_text(manual_sample(questions, answers, judged) + "\n", encoding="utf-8")
     return text
