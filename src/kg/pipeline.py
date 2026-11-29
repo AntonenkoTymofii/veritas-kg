@@ -13,6 +13,28 @@ def cmd_ingest(args) -> None:
     print(f"разом фрагментів: {sum(stats.values())}")
 
 
+def cmd_show(args) -> None:
+    """Друкує фрагмент (метадані + текст) для екстрактора або людини."""
+    for chunk in ingest_mod.iter_chunks():
+        if chunk["chunk_id"] == args.chunk_id:
+            print(f"chunk_id: {chunk['chunk_id']}")
+            print(f"file: {chunk['file']} ({chunk['title']})")
+            print(f"course: {chunk['course']}")
+            print(f"pages: {chunk['page']}-{chunk['page_end']}\n")
+            print(chunk["text"])
+            return
+    sys.exit(f"фрагмент {args.chunk_id} не знайдено")
+
+
+def cmd_pending(args) -> None:
+    """Список chunk_id, для яких ще немає файлу в data/extracted."""
+    from kg import config
+    done = {p.stem for p in config.EXTRACTED.glob("*.json")}
+    for chunk in ingest_mod.iter_chunks():
+        if chunk["chunk_id"] not in done and (not args.file or chunk["file"] == args.file):
+            print(chunk["chunk_id"])
+
+
 def cmd_validate(args) -> None:
     """Перевірка data/extracted/*.json: схема + дослівність цитат."""
     from kg.validate import validate_all
@@ -46,6 +68,12 @@ def main(argv=None) -> None:
     p = sub.add_parser("ingest", help="data/raw -> data/chunks")
     p.add_argument("--file", help="обробити лише один файл з data/raw")
     p.set_defaults(func=cmd_ingest)
+    p = sub.add_parser("show", help="показати фрагмент")
+    p.add_argument("chunk_id")
+    p.set_defaults(func=cmd_show)
+    p = sub.add_parser("pending", help="фрагменти без витягування")
+    p.add_argument("--file", help="лише з цього файлу data/raw")
+    p.set_defaults(func=cmd_pending)
     p = sub.add_parser("validate", help="перевірити data/extracted")
     p.add_argument("ids", nargs="*", help="chunk_id (за замовчуванням — усі)")
     p.set_defaults(func=cmd_validate)
