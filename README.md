@@ -39,7 +39,7 @@ docker run -d --name veritas-neo4j --restart unless-stopped \
   -e NEO4J_AUTH=neo4j/<пароль> -e NEO4J_PLUGINS='["apoc"]' neo4j:5.26-community
 
 # 3) налаштування
-cp .env.example .env      # впишіть NEO4J_PASSWORD; для оцінювання — LLM_CLI і JUDGE_MODEL
+cp .env.example .env      # впишіть NEO4J_PASSWORD; для оцінювання — LLM_CLI, JUDGE_MODELS, D_MCP_CONFIG
 ```
 
 Перевірка: `.venv/Scripts/python -m pytest -q` — усі тести мають пройти (інтеграційні тести з
@@ -127,22 +127,26 @@ MATCH (a)-[r:DEPENDS_ON]->(b) RETURN a.name, b.name, r.chunk_ids, r.evidence LIM
 
 ## 6. Оцінювання
 
-**Якість витягування.** Шаблони ручної розмітки 20 фрагментів — `eval/gold_extraction/`
-(інструкція всередині). Після розмітки: `kg eval-extraction` → precision / recall / F1.
+**Якість витягування.** Еталонна розмітка 20 фрагментів — `eval/gold_extraction/` (2 незалежні
+анотатори-агенти + арбітр, сирі версії в `eval/panel/gold/`). Підрахунок: `kg eval-extraction` →
+precision / recall / F1.
 
-**Якість відповідей.** 40 питань з еталонами — `eval/questions.yaml` (15 фактичних,
-15 багатокрокових, 10 без відповіді в матеріалах). Порівнюються три конфігурації:
-A — модель без джерел, B — класичний RAG по фрагментах, C — граф + перевірка.
+**Якість відповідей.** 50 питань — `eval/questions.yaml`. Еталони затверджує панель із 3 агентів
+на різних моделях і арбітр (`eval/panel/README.md`). Порівнюються чотири конфігурації:
+A — модель без джерел, B — класичний RAG по фрагментах, C — граф + перевірка,
+D — той самий агентний цикл з перевіркою, але лише пошук по фрагментах (MCP-сервер `kg.mcp_chunks`).
 
 ```bash
 # у .env: LLM_CLI — команда неінтерактивного CLI агента (підтримує -p і --output-format json),
-#         JUDGE_MODEL — модель судді (бажано інша, ніж у відповідача)
+#         JUDGE_MODELS — моделі суддів через кому (бажано різні), D_MCP_CONFIG — MCP-конфіг для D
+PYTHONUTF8=1 .venv/Scripts/python eval/run.py panel                # рішення арбітра еталонів → questions.yaml
 PYTHONUTF8=1 .venv/Scripts/python eval/run.py answer --workers 3   # можна переривати і продовжувати
-PYTHONUTF8=1 .venv/Scripts/python eval/run.py judge                # сліпий суддя + перевірка цитат
-PYTHONUTF8=1 .venv/Scripts/python eval/run.py report               # → eval/report.md
+PYTHONUTF8=1 .venv/Scripts/python eval/run.py judge                # 3 сліпі судді + перевірка цитат
+PYTHONUTF8=1 .venv/Scripts/python eval/run.py report               # → eval/report.md (CI, kappa, C − D)
 # частково: --configs A,B  --only f01,m02  --day 2026-11-29
 ```
 
+Відповіді й вердикти кешуються: повторний запуск дозбирує лише те, чого немає (так економляться токени).
 Сирі відповіді зберігаються в `eval/runs/<дата>/` (не в репозиторії).
 
 ## 7. Структура
