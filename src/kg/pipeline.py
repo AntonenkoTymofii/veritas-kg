@@ -59,6 +59,15 @@ def cmd_load(args) -> None:
     print(stats)
 
 
+def cmd_resolve(args) -> None:
+    """Кандидати в дублікати -> data/aliases.yaml (статус pending)."""
+    from kg.resolve import resolve
+    entries = resolve(use_embeddings=not args.no_embed, threshold=args.threshold)
+    for e in entries:
+        print(f"[{e['status']}] {e['type']}: {e['canonical']}  <=  {', '.join(e['aliases'])}")
+    print(f"пропозицій: {len(entries)} (див. data/aliases.yaml)")
+
+
 def main(argv=None) -> None:
     """Розбір аргументів і запуск потрібного етапу."""
     if hasattr(sys.stdout, "reconfigure"):
@@ -81,6 +90,10 @@ def main(argv=None) -> None:
     p.add_argument("ids", nargs="*", help="chunk_id (за замовчуванням — усі)")
     p.add_argument("--no-embed", action="store_true", help="не рахувати ембединги")
     p.set_defaults(func=cmd_load)
+    p = sub.add_parser("resolve", help="пропозиції злиття дублікатів")
+    p.add_argument("--no-embed", action="store_true", help="лише правила, без ембедингів")
+    p.add_argument("--threshold", type=float, default=0.85, help="поріг косинусної близькості")
+    p.set_defaults(func=cmd_resolve)
     p = sub.add_parser("all", help="усі етапи по черзі")
     p.set_defaults(func=cmd_all, file=None, ids=None, no_embed=False)
     args = parser.parse_args(argv)
