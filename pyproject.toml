@@ -1,0 +1,29 @@
+[project]
+name = "veritas-kg"
+version = "0.1.0"
+description = "Перевірюваний граф знань навчальних матеріалів (Neo4j + MCP)"
+requires-python = ">=3.11"
+dependencies = [
+    "pymupdf>=1.24",
+    "python-docx>=1.1",
+    "pyyaml>=6",
+    "pydantic>=2.6",
+    "neo4j>=5.20",
+    "python-dotenv>=1.0",
+    "mcp>=1.0",
+    "pywin32>=306; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
