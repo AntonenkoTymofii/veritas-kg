@@ -1,0 +1,12 @@
+{
+  "question": "m12",
+  "answer": "96fbedf43b",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь повністю передає суть еталона (zebra → vtysh → configure terminal; ЛР 1 — IP-адреси інтерфейсів r1; ЛР 2 — staticd, статичні маршрути з мітками та mpls lsp; ЛР 4 — router ospf з network 0.0.0.0/0 area 0), а додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь повністю передає суть еталона (zebra → vtysh → configure terminal; ЛР 1 — IP-адреси інтерфейсів r1; ЛР 2 — staticd, статичні маршрути з мітками та mpls lsp; ЛР 4 — router ospf з network 0.0.0.0/0 area 0), а додаткові деталі еталону не суперечать."
+  }
+}

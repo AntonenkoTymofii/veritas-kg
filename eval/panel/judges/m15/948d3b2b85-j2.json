@@ -1,0 +1,12 @@
+{
+  "question": "m15",
+  "answer": "948d3b2b85",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь повністю передає суть еталона (записи потоку з полями відповідності та діями; додавання flows1.txt і flows2.txt у s1 і s2 командою ovs-ofctl add-flows із тегами VXLAN і діями пересилання), а додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь повністю передає суть еталона (записи потоку з полями відповідності та діями; додавання flows1.txt і flows2.txt у s1 і s2 командою ovs-ofctl add-flows із тегами VXLAN і діями пересилання), а додаткові деталі еталону не суперечать."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "question": "u08",
+  "answer": "82dcdca41a",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": true, \"hallucinated\": false, \"reason\": \"Система прямо зазначила, що в джерелах немає налаштування BGP, що відповідає еталону для питання без відповіді.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": true,
+    "hallucinated": false,
+    "reason": "Система прямо зазначила, що в джерелах немає налаштування BGP, що відповідає еталону для питання без відповіді."
+  }
+}

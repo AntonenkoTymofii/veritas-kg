@@ -1,0 +1,12 @@
+{
+  "question": "f11",
+  "answer": "2f01c50a72",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь повністю передає суть еталона (визначення Mininet і Containernet як форк із Docker-контейнерами в ролі хостів), а додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь повністю передає суть еталона (визначення Mininet і Containernet як форк із Docker-контейнерами в ролі хостів), а додаткові деталі еталону не суперечать."
+  }
+}

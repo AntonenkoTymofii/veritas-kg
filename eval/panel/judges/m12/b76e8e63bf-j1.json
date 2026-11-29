@@ -1,0 +1,12 @@
+{
+  "question": "m12",
+  "answer": "b76e8e63bf",
+  "judge": "j1",
+  "raw": "{\"correct\": 0.5, \"abstained\": true, \"hallucinated\": false, \"reason\": \"The system correctly described the general zebra → vtysh → configure terminal flow and setting interface addresses, but declined to state what ЛР 1, 2 and 4 configure (it missed the MPLS labels in ЛР 2 and the specific OSPF network 0.0.0.0/0 area 0 in ЛР 4) and offered only an unverified guess, without contradicting the reference.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": true,
+    "hallucinated": false,
+    "reason": "The system correctly described the general zebra → vtysh → configure terminal flow and setting interface addresses, but declined to state what ЛР 1, 2 and 4 configure (it missed the MPLS labels in ЛР 2 and the specific OSPF network 0.0.0.0/0 area 0 in ЛР 4) and offered only an unverified guess, without contradicting the reference."
+  }
+}

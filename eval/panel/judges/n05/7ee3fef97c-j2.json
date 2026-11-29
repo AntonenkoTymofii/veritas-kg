@@ -1,0 +1,12 @@
+{
+  "question": "n05",
+  "answer": "7ee3fef97c",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь передає суть еталона: TOP500, Rmax, отриманий на HPL, на відміну від Rpeak, і поняття «бенчмарк», а додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь передає суть еталона: TOP500, Rmax, отриманий на HPL, на відміну від Rpeak, і поняття «бенчмарк», а додаткові деталі еталону не суперечать."
+  }
+}

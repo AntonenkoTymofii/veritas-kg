@@ -1,0 +1,12 @@
+{
+  "question": "m15",
+  "answer": "82ed6b0fd7",
+  "judge": "j2",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Таблиці потоків пояснено правильно, але другу частину пропущено: система заявила, що в джерелах немає способу додавання записів, хоча за еталоном записи з flows1.txt і flows2.txt додають у s1 і s2 командою ovs-ofctl add-flows.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Таблиці потоків пояснено правильно, але другу частину пропущено: система заявила, що в джерелах немає способу додавання записів, хоча за еталоном записи з flows1.txt і flows2.txt додають у s1 і s2 командою ovs-ofctl add-flows."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "question": "m10",
+  "answer": "f35fa73091",
+  "judge": "j1",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": true, \"reason\": \"Відповідь правильно вказує на ініціалізацію ваг як мету, але називає torch.rand/torch.randn замість np.random.normal(mu=0, sigma=1, size=(3, 4)) і вигадує тему семінару про основи PyTorch замість «Методи ініціалізації нейронних мереж».\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": true,
+    "reason": "Відповідь правильно вказує на ініціалізацію ваг як мету, але називає torch.rand/torch.randn замість np.random.normal(mu=0, sigma=1, size=(3, 4)) і вигадує тему семінару про основи PyTorch замість «Методи ініціалізації нейронних мереж»."
+  }
+}

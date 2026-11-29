@@ -1,0 +1,12 @@
+{
+  "question": "f13",
+  "answer": "4cce9bcd68",
+  "judge": "j3",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь називає програму org.onosproject.openflow з правильною командою активації та вказує, що після цього топологія Mininet стає видимою; додаткові деталі (pingall, org.onosproject.fwd) еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь називає програму org.onosproject.openflow з правильною командою активації та вказує, що після цього топологія Mininet стає видимою; додаткові деталі (pingall, org.onosproject.fwd) еталону не суперечать."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "question": "m11",
+  "answer": "0ed8c73e55",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь правильно називає ЛР 2 і ЛР 4, запуск Wireshark на r3, перевірку заголовка MPLS з міткою в ЛР 2 та VNI 100 для h1–h3 і 200 для h2–h4 в ЛР 4, а додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь правильно називає ЛР 2 і ЛР 4, запуск Wireshark на r3, перевірку заголовка MPLS з міткою в ЛР 2 та VNI 100 для h1–h3 і 200 для h2–h4 в ЛР 4, а додаткові деталі еталону не суперечать."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "question": "m12",
+  "answer": "96fbedf43b",
+  "judge": "j3",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь охоплює всі ключові елементи еталона (zebra, vtysh, configure terminal, IP-адреси ЛР1, staticd і мітки MPLS у ЛР2, OSPF з network 0.0.0.0/0 area 0 у ЛР4), але починає з твердження, що всі три лабораторні налаштовуються однаково, що не відповідає відмінностям у еталоні, і містить деталі, яких немає в еталоні.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь охоплює всі ключові елементи еталона (zebra, vtysh, configure terminal, IP-адреси ЛР1, staticd і мітки MPLS у ЛР2, OSPF з network 0.0.0.0/0 area 0 у ЛР4), але починає з твердження, що всі три лабораторні налаштовуються однаково, що не відповідає відмінностям у еталоні, і містить деталі, яких немає в еталоні."
+  }
+}

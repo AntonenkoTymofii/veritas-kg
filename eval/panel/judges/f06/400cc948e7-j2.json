@@ -1,0 +1,12 @@
+{
+  "question": "f06",
+  "answer": "400cc948e7",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь повністю передає склад Frontier (9248 вузлів / близько 9,4 тис., AMD EPYC 7A53 і 4 MI250X) та мережу Slingshot-11 з ієрархічною топологією Dragonfly діаметра 3, а додаткові деталі не суперечать еталону.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь повністю передає склад Frontier (9248 вузлів / близько 9,4 тис., AMD EPYC 7A53 і 4 MI250X) та мережу Slingshot-11 з ієрархічною топологією Dragonfly діаметра 3, а додаткові деталі не суперечать еталону."
+  }
+}

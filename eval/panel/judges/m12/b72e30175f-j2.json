@@ -1,0 +1,12 @@
+{
+  "question": "m12",
+  "answer": "b72e30175f",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь передає суть еталона (zebra, vtysh, configure terminal, IP-адреси в ЛР 1, статичні маршрути з мітками та mpls lsp у ЛР 2, OSPF у ЛР 4) без суперечностей, пропущено лише другорядний крок запуску staticd.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь передає суть еталона (zebra, vtysh, configure terminal, IP-адреси в ЛР 1, статичні маршрути з мітками та mpls lsp у ЛР 2, OSPF у ЛР 4) без суперечностей, пропущено лише другорядний крок запуску staticd."
+  }
+}

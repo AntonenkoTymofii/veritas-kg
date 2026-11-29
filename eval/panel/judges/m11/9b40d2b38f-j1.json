@@ -1,0 +1,12 @@
+{
+  "question": "m11",
+  "answer": "9b40d2b38f",
+  "judge": "j1",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь правильно називає ЛР 4 і перевірку VNI, але не підтверджує використання Wireshark у ЛР 2 для перевірки міток MPLS і пропускає конкретні VNI 100/200 та запуск на r3.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь правильно називає ЛР 4 і перевірку VNI, але не підтверджує використання Wireshark у ЛР 2 для перевірки міток MPLS і пропускає конкретні VNI 100/200 та запуск на r3."
+  }
+}

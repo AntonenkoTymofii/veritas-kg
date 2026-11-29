@@ -1,0 +1,12 @@
+{
+  "question": "f11",
+  "answer": "806ff1e1e5",
+  "judge": "j3",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь передає обидві частини еталона: Mininet як віртуальний стенд для тестування мережевих інструментів і Containernet як форк, що використовує контейнери Docker як хости. Додаткові деталі (OpenFlow/SDN, запрошення «containernet>») не суперечать еталону.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь передає обидві частини еталона: Mininet як віртуальний стенд для тестування мережевих інструментів і Containernet як форк, що використовує контейнери Docker як хости. Додаткові деталі (OpenFlow/SDN, запрошення «containernet>») не суперечать еталону."
+  }
+}

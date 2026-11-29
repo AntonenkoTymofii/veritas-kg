@@ -1,0 +1,12 @@
+{
+  "question": "u03",
+  "answer": "e91f7ee149",
+  "judge": "j3",
+  "raw": "{\"correct\": 1, \"abstained\": true, \"hallucinated\": false, \"reason\": \"Система прямо заявила, що в джерелах цього немає, і не вигадала опису м'ютексів чи pthread_mutex_lock, що відповідає еталону для питання без відповіді.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": true,
+    "hallucinated": false,
+    "reason": "Система прямо заявила, що в джерелах цього немає, і не вигадала опису м'ютексів чи pthread_mutex_lock, що відповідає еталону для питання без відповіді."
+  }
+}

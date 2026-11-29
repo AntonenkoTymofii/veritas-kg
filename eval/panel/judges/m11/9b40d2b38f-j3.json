@@ -1,0 +1,12 @@
+{
+  "question": "m11",
+  "answer": "9b40d2b38f",
+  "judge": "j3",
+  "raw": "{\"correct\": 0, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Система лише частково згадала Wireshark для ЛР 4 (VXLAN/VNI) і прямо заявила, що для ЛР 2 назви інструмента немає, тож пропустила ЛР 2 з MPLS, а також не вказала маршрутизатор r3 і конкретні VNI 100/200.\"}",
+  "verdict": {
+    "correct": 0,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Система лише частково згадала Wireshark для ЛР 4 (VXLAN/VNI) і прямо заявила, що для ЛР 2 назви інструмента немає, тож пропустила ЛР 2 з MPLS, а також не вказала маршрутизатор r3 і конкретні VNI 100/200."
+  }
+}

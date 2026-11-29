@@ -1,0 +1,12 @@
+{
+  "question": "m12",
+  "answer": "b72e30175f",
+  "judge": "j3",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь правильно описує zebra, vtysh, configure terminal, ЛР 1 (192.168.1.1/24) і ЛР 4 (router ospf, network 0.0.0.0/0 area 0), але не згадує запуск staticd в ЛР 2, а додаткові деталі (r1-eth1, implicit-null, show ip route) еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь правильно описує zebra, vtysh, configure terminal, ЛР 1 (192.168.1.1/24) і ЛР 4 (router ospf, network 0.0.0.0/0 area 0), але не згадує запуск staticd в ЛР 2, а додаткові деталі (r1-eth1, implicit-null, show ip route) еталону не суперечать."
+  }
+}

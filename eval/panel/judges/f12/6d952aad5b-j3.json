@@ -1,0 +1,12 @@
+{
+  "question": "f12",
+  "answer": "6d952aad5b",
+  "judge": "j3",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь охоплює всі ключові пункти еталона: LSR пересилає за міткою, LER є граничним вузлом (вхід/вихід), а LSR виконує push, pop і swap; додаткові деталі (LDP, FEC, PHP, LSP) не суперечать еталону.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь охоплює всі ключові пункти еталона: LSR пересилає за міткою, LER є граничним вузлом (вхід/вихід), а LSR виконує push, pop і swap; додаткові деталі (LDP, FEC, PHP, LSP) не суперечать еталону."
+  }
+}

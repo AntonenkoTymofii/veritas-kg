@@ -1,0 +1,12 @@
+{
+  "question": "m03",
+  "answer": "e91c3c208b",
+  "judge": "j1",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": false, \"reason\": \"The answer correctly says execution order is set dynamically by operand readiness and that parallelism is fine-grained, but it omits the hardware structure from the reference: many identical processors, common control, shared (distributed) memory, and asynchrony.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "The answer correctly says execution order is set dynamically by operand readiness and that parallelism is fine-grained, but it omits the hardware structure from the reference: many identical processors, common control, shared (distributed) memory, and asynchrony."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "question": "f13",
+  "answer": "1fee47dc80",
+  "judge": "j3",
+  "raw": "{\"correct\": 0, \"abstained\": true, \"hallucinated\": false, \"reason\": \"Система відмовилася дати відповідь, стверджуючи, що в фрагментах немає прямого зв'язку, і лише припустила OpenFlow, тому суть еталона (активація app org.onosproject.openflow) не передана.\"}",
+  "verdict": {
+    "correct": 0,
+    "abstained": true,
+    "hallucinated": false,
+    "reason": "Система відмовилася дати відповідь, стверджуючи, що в фрагментах немає прямого зв'язку, і лише припустила OpenFlow, тому суть еталона (активація app org.onosproject.openflow) не передана."
+  }
+}

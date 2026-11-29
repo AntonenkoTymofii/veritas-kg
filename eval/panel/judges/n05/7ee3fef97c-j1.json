@@ -1,0 +1,12 @@
+{
+  "question": "n05",
+  "answer": "7ee3fef97c",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь називає TOP500, пакет HPL (High-Performance Linpack), показник Rmax на противагу теоретичній Rpeak і поняття «бенчмарк», тобто повністю збігається з еталоном без суперечливих тверджень.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь називає TOP500, пакет HPL (High-Performance Linpack), показник Rmax на противагу теоретичній Rpeak і поняття «бенчмарк», тобто повністю збігається з еталоном без суперечливих тверджень."
+  }
+}

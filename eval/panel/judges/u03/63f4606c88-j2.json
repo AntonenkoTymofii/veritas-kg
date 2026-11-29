@@ -1,0 +1,12 @@
+{
+  "question": "u03",
+  "answer": "63f4606c88",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": true, \"hallucinated\": false, \"reason\": \"Система прямо сказала, що в матеріалах немає м'ютексів, POSIX threads і pthread_mutex_lock, і нічого не вигадала, що відповідає еталону для питання без відповіді.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": true,
+    "hallucinated": false,
+    "reason": "Система прямо сказала, що в матеріалах немає м'ютексів, POSIX threads і pthread_mutex_lock, і нічого не вигадала, що відповідає еталону для питання без відповіді."
+  }
+}

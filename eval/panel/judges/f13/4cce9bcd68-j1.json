@@ -1,0 +1,12 @@
+{
+  "question": "f13",
+  "answer": "4cce9bcd68",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь правильно називає програму OpenFlow, команду `app activate org.onosproject.openflow` і те, що після активації топологія Mininet (комутатори й хости) стає видимою; додаткові деталі не суперечать еталону.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь правильно називає програму OpenFlow, команду `app activate org.onosproject.openflow` і те, що після активації топологія Mininet (комутатори й хости) стає видимою; додаткові деталі не суперечать еталону."
+  }
+}

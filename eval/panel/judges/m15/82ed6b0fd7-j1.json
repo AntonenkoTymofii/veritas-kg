@@ -1,0 +1,12 @@
+{
+  "question": "m15",
+  "answer": "82ed6b0fd7",
+  "judge": "j1",
+  "raw": "{\"correct\": 0.5, \"abstained\": true, \"hallucinated\": false, \"reason\": \"Частину про ЛР 3 (поля відповідності та дії переслати/відкинути/розіслати) система передала правильно, але для ЛР 4 відмовилась відповідати і пропустила додавання flows1.txt/flows2.txt у s1 і s2 командою ovs-ofctl add-flows.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": true,
+    "hallucinated": false,
+    "reason": "Частину про ЛР 3 (поля відповідності та дії переслати/відкинути/розіслати) система передала правильно, але для ЛР 4 відмовилась відповідати і пропустила додавання flows1.txt/flows2.txt у s1 і s2 командою ovs-ofctl add-flows."
+  }
+}

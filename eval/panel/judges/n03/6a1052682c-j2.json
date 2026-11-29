@@ -1,0 +1,12 @@
+{
+  "question": "n03",
+  "answer": "6a1052682c",
+  "judge": "j2",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": true, \"reason\": \"«Пісочницю» названо правильно і перевагу щодо економії на обладнанні передано, але замість Mininet припущено Cisco Packet Tracer або GNS3, що суперечить еталону, і не згадано тестування складних топологій на Mininet.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": true,
+    "reason": "«Пісочницю» названо правильно і перевагу щодо економії на обладнанні передано, але замість Mininet припущено Cisco Packet Tracer або GNS3, що суперечить еталону, і не згадано тестування складних топологій на Mininet."
+  }
+}

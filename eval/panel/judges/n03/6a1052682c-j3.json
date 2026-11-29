@@ -1,0 +1,12 @@
+{
+  "question": "n03",
+  "answer": "6a1052682c",
+  "judge": "j3",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": true, \"reason\": \"Система правильно назвала «пісочницю» для першої частини, але для мереж замість Mininet з ЛР 1 ПКВМ назвала Cisco Packet Tracer або GNS3, що суперечить еталону.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": true,
+    "reason": "Система правильно назвала «пісочницю» для першої частини, але для мереж замість Mininet з ЛР 1 ПКВМ назвала Cisco Packet Tracer або GNS3, що суперечить еталону."
+  }
+}

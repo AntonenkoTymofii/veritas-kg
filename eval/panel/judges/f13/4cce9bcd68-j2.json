@@ -1,0 +1,12 @@
+{
+  "question": "f13",
+  "answer": "4cce9bcd68",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь називає програму OpenFlow і команду app activate org.onosproject.openflow та пояснює, що після цього ONOS бачить комутатори й хости Mininet, а додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь називає програму OpenFlow і команду app activate org.onosproject.openflow та пояснює, що після цього ONOS бачить комутатори й хости Mininet, а додаткові деталі еталону не суперечать."
+  }
+}

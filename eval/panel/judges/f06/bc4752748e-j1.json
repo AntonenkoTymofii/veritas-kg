@@ -1,0 +1,12 @@
+{
+  "question": "f06",
+  "answer": "bc4752748e",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь містить усі ключові елементи еталона: 9248 (≈9,4 тис.) вузлів, AMD EPYC 7A53 + 4 AMD Instinct MI250X, мережу Cray Slingshot-11 ієрархічної топології Dragonfly з діаметром 3; додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь містить усі ключові елементи еталона: 9248 (≈9,4 тис.) вузлів, AMD EPYC 7A53 + 4 AMD Instinct MI250X, мережу Cray Slingshot-11 ієрархічної топології Dragonfly з діаметром 3; додаткові деталі еталону не суперечать."
+  }
+}

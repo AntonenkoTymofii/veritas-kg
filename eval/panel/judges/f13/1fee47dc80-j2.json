@@ -1,0 +1,12 @@
+{
+  "question": "f13",
+  "answer": "1fee47dc80",
+  "judge": "j2",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь лише з застереженнями припускає OpenFlow (додаючи програму пересилання), не стверджує цього прямо й не наводить команду app activate org.onosproject.openflow, але еталону не суперечить.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь лише з застереженнями припускає OpenFlow (додаючи програму пересилання), не стверджує цього прямо й не наводить команду app activate org.onosproject.openflow, але еталону не суперечить."
+  }
+}

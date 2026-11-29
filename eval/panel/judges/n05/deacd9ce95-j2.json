@@ -1,0 +1,12 @@
+{
+  "question": "n05",
+  "answer": "deacd9ce95",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь передає суть еталона (Rmax у PFlop/s на пакеті HPL на відміну від теоретичної Rpeak, поняття «бенчмарк»), а додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь передає суть еталона (Rmax у PFlop/s на пакеті HPL на відміну від теоретичної Rpeak, поняття «бенчмарк»), а додаткові деталі еталону не суперечать."
+  }
+}

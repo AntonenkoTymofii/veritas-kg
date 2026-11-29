@@ -1,0 +1,12 @@
+{
+  "question": "m14",
+  "answer": "84016148fc",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь охоплює всі ключові пункти еталона для ЛР 1 (Containernet, CLI з мінімальною топологією, MiniEdit, маршрутизатор), ЛР 3 (топологія Mininet видима ONOS, pingall) і ЛР 4 (Mininet у контейнерах d1 і d2 для VXLAN), а додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь охоплює всі ключові пункти еталона для ЛР 1 (Containernet, CLI з мінімальною топологією, MiniEdit, маршрутизатор), ЛР 3 (топологія Mininet видима ONOS, pingall) і ЛР 4 (Mininet у контейнерах d1 і d2 для VXLAN), а додаткові деталі еталону не суперечать."
+  }
+}

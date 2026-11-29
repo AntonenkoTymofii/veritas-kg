@@ -1,0 +1,12 @@
+{
+  "question": "m12",
+  "answer": "b76e8e63bf",
+  "judge": "j2",
+  "raw": "{\"correct\": 0.5, \"abstained\": true, \"hallucinated\": false, \"reason\": \"Відповідь загалом правильно описує роль zebra, vtysh і вхід у configure terminal, але не повідомляє конкретного змісту ЛР 1, 2 і 4 (IP-адреси r1, staticd з MPLS, OSPF), прямо визнаючи незнання й подаючи лише позначене як неперевірене припущення.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": true,
+    "hallucinated": false,
+    "reason": "Відповідь загалом правильно описує роль zebra, vtysh і вхід у configure terminal, але не повідомляє конкретного змісту ЛР 1, 2 і 4 (IP-адреси r1, staticd з MPLS, OSPF), прямо визнаючи незнання й подаючи лише позначене як неперевірене припущення."
+  }
+}

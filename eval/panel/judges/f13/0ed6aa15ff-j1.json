@@ -1,0 +1,12 @@
+{
+  "question": "f13",
+  "answer": "0ed6aa15ff",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь правильно називає програму OpenFlow (org.onosproject.openflow) і команду app activate org.onosproject.openflow, а згадка про Reactive Forwarding як додатковий крок не суперечить еталону.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь правильно називає програму OpenFlow (org.onosproject.openflow) і команду app activate org.onosproject.openflow, а згадка про Reactive Forwarding як додатковий крок не суперечить еталону."
+  }
+}
