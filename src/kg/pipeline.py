@@ -68,6 +68,40 @@ def cmd_resolve(args) -> None:
     print(f"пропозицій: {len(entries)} (див. data/aliases.yaml)")
 
 
+def cmd_stats(args) -> None:
+    """Метрики якості: витягування + здоров'я графа."""
+    import json as _json
+    from kg import quality
+    stats = quality.extraction_stats()
+    invalid = stats.pop("invalid_files")
+    print(_json.dumps(stats, ensure_ascii=False, indent=1))
+    for name, errors in invalid.items():
+        print(f"✗ {name}: {errors[0]}")
+    if args.no_graph:
+        return
+    from kg.db import get_driver
+    with get_driver() as driver:
+        for title, rows in quality.graph_health(driver):
+            print(f"
+## {title}")
+            for row in rows:
+                print("  ", row)
+
+
+def cmd_gold_template(args) -> None:
+    """Шаблони ручної розмітки eval/gold_extraction/ (вибірка з seed)."""
+    from kg.quality import write_gold_templates
+    for path in write_gold_templates(args.n, args.seed):
+        print(path.name)
+
+
+def cmd_eval_extraction(args) -> None:
+    """Precision/recall витягування проти ручної розмітки."""
+    import json as _json
+    from kg.quality import evaluate_extraction
+    print(_json.dumps(evaluate_extraction(), ensure_ascii=False, indent=1))
+
+
 def main(argv=None) -> None:
     """Розбір аргументів і запуск потрібного етапу."""
     if hasattr(sys.stdout, "reconfigure"):
@@ -94,6 +128,15 @@ def main(argv=None) -> None:
     p.add_argument("--no-embed", action="store_true", help="лише правила, без ембедингів")
     p.add_argument("--threshold", type=float, default=0.85, help="поріг косинусної близькості")
     p.set_defaults(func=cmd_resolve)
+    p = sub.add_parser("stats", help="метрики якості і здоров'я графа")
+    p.add_argument("--no-graph", action="store_true", help="без запитів до Neo4j")
+    p.set_defaults(func=cmd_stats)
+    p = sub.add_parser("gold-template", help="шаблони ручної розмітки")
+    p.add_argument("--n", type=int, default=20)
+    p.add_argument("--seed", type=int, default=42)
+    p.set_defaults(func=cmd_gold_template)
+    p = sub.add_parser("eval-extraction", help="precision/recall за ручною розміткою")
+    p.set_defaults(func=cmd_eval_extraction)
     p = sub.add_parser("all", help="усі етапи по черзі")
     p.set_defaults(func=cmd_all, file=None, ids=None, no_embed=False)
     args = parser.parse_args(argv)
