@@ -84,27 +84,70 @@ def find_running_headers(pages: list[tuple[list[dict], float]], margin: float = 
     return {key for key, n in counts.items() if n >= limit}
 
 
-def paragraphs_from_pdf(path: Path) -> list[Paragraph]:
-    """Розбиває PDF на абзаци, зберігаючи номер сторінки (з 1). Колонтитули прибираються."""
+OCR_MAX_WORDS = 40        # OCR лише для «слайдових» сторінок із майже порожнім текстовим шаром
+OCR_MIN_IMAGE_SHARE = 0.12  # і лише великих зображень (частка площі сторінки)
+
+
+def _tessdata() -> str | None:
+    """Папка з мовними моделями Tesseract (ukr, eng) або None, якщо OCR недоступний."""
+    import os
+    path = os.environ.get("TESSDATA_PREFIX") or str(config.TESSDATA)
+    return path if Path(path, "ukr.traineddata").exists() else None
+
+
+def ocr_page_images(page) -> list[str]:
+    """Текст із великих зображень на сторінці, де майже немає звичайного тексту.
+
+    Слайди часто містять таблиці й схеми картинкою (напр. шкала оцінок). Сторінки з
+    достатнім текстом (методички зі скриншотами терміналу) не чіпаємо, щоб не тягнути шум."""
+    tessdata = _tessdata()
+    if not tessdata or len(page.get_text().split()) >= OCR_MAX_WORDS:
+        return []
+    area = page.rect.width * page.rect.height
+    texts = []
+    for img in page.get_images(full=True):
+        for rect in page.get_image_rects(img[0]):
+            if rect.width * rect.height < OCR_MIN_IMAGE_SHARE * area:
+                continue
+            pix = page.get_pixmap(clip=rect, dpi=200)
+            with pymupdf.open("pdf", pix.pdfocr_tobytes(language="ukr+eng", tessdata=tessdata)) as ocr:
+                text = clean_text(" ".join(p.get_text() for p in ocr))
+            if len(text.split()) >= 5:
+                texts.append(text)
+    return texts
+
+
+def paragraphs_from_pdf(path: Path, ocr: bool = True) -> list[Paragraph]:
+    """Розбиває PDF на абзаци, зберігаючи номер сторінки (з 1). Колонтитули прибираються.
+
+    Текст зі зображень на «слайдових» сторінках додається через OCR (див. ocr_page_images)."""
     result = []
     with pymupdf.open(path) as doc:
         pages = [(_page_lines(page), page.rect.height) for page in doc]
         headers = find_running_headers(pages)
+        ocr_texts = {n: ocr_page_images(page) for n, page in enumerate(doc, start=1)} if ocr else {}
         for page_no, (lines, _) in enumerate(pages, start=1):
             lines = [ln for ln in lines if _margin_key(ln["text"]) not in headers]
-            if not lines:
-                continue
-            threshold = _gap_threshold(lines)
-            text_width = max(ln["x1"] for ln in lines) - min(ln["x0"] for ln in lines)
-            current = [lines[0]["text"]]
-            for prev, line in zip(lines, lines[1:]):
-                if _is_new_paragraph(prev, line, threshold, text_width):
-                    result.append(Paragraph(page_no, "\n".join(current)))
-                    current = []
-                current.append(line["text"])
-            result.append(Paragraph(page_no, "\n".join(current)))
+            result += _page_paragraphs(page_no, lines)
+            result += [Paragraph(page_no, t) for t in ocr_texts.get(page_no, [])]
     cleaned = [Paragraph(p.page, clean_text(p.text)) for p in result]
     return [p for p in cleaned if not _is_junk(p.text)]
+
+
+def _page_paragraphs(page_no: int, lines: list[dict]) -> list[Paragraph]:
+    """Рядки однієї сторінки → абзаци (за вертикальними проміжками і відступами)."""
+    if not lines:
+        return []
+    threshold = _gap_threshold(lines)
+    text_width = max(ln["x1"] for ln in lines) - min(ln["x0"] for ln in lines)
+    result, current = [], [lines[0]["text"]]
+    for prev, line in zip(lines, lines[1:]):
+        if _is_new_paragraph(prev, line, threshold, text_width):
+            result.append(Paragraph(page_no, "\n".join(current)))
+            current = []
+        current.append(line["text"])
+    result.append(Paragraph(page_no, "\n".join(current)))
+    return result
 
 
 def _is_junk(text: str) -> bool:
