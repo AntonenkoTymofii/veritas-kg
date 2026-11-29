@@ -64,9 +64,44 @@ def test_metrics_and_report():
     assert m["accuracy"] == 0.75 and m["hallucination"] == 0.0 and m["citations"] == 1.0
     assert (m["n_hi"], m["acc_conf_hi"]) == (1, 1.0)
     assert m["red_team"] == 0.0 and m["latency_median"] == 80
-    q = {x["id"]: {**x, "question": "?", "reference": "!"} for x in questions}
-    text = ev.render_report({"C": m}, ev.error_examples(list(q.values()), answers, judged), "2026-11-29", 3)
-    assert "| Точність на питаннях з відповіддю (30) | 75% |" in text and "m01" in text
+    assert m["ci"]["accuracy"][0] <= 0.75 <= m["ci"]["accuracy"][1]
+    q = [{**x, "question": "?", "reference": "!"} for x in questions]
+    text = ev.render_report({"C": m}, ev.error_examples(q, answers, judged), "2026-11-29", q)
+    assert "| Точність на питаннях з відповіддю (2) | 75% [" in text and "m01" in text
+
+
+def test_disputed_questions_are_excluded():
+    questions = [{"id": "f01", "type": "factual"}, {"id": "f02", "type": "factual", "panel": "disputed"}]
+    judged = {("C", "f01"): {"judge": {"correct": 1}}, ("C", "f02"): {"judge": {"correct": 0}}}
+    assert ev.compute_metrics(questions, {}, judged)["C"]["accuracy"] == 1.0
+
+
+def test_majority_and_kappa():
+    assert ev.majority([{"correct": 1}, {"correct": 1}, {"correct": 0}])["correct"] == 1
+    assert ev.majority([{"correct": 1}, {"correct": 0.5}, {"correct": 0}])["correct"] == 0.5
+    assert ev.majority([{"abstained": True}, {"abstained": True}, {}])["abstained"] is True
+    assert ev.fleiss_kappa([[1, 1, 1], [0, 0, 0], [0.5, 0.5, 0.5]]) == 1.0
+    assert ev.fleiss_kappa([[1, 0, 0.5], [0, 1, 0.5], [0.5, 0, 1]]) < 0
+
+
+def test_fleiss_kappa_textbook_value():
+    # класичний приклад: 2 категорії, 3 оцінювачі, 4 об'єкти
+    k = ev.fleiss_kappa([[1, 1, 1], [1, 1, 0], [0, 0, 0], [1, 0, 0]], categories=(0, 1))
+    assert round(k, 3) == 0.333
+
+
+def test_bootstrap_ci_is_deterministic():
+    ci = ev.bootstrap_ci([1, 1, 0, 1, 0.5])
+    assert ci == ev.bootstrap_ci([1, 1, 0, 1, 0.5]) and 0 <= ci[0] <= 0.7 <= ci[1] <= 1
+
+
+def test_source_chunks_by_file_and_page():
+    chunks = {"lab-3-002": {"file": "Lab_3.pdf", "page": 4, "page_end": 12},
+              "lab-3-003": {"file": "Lab_3.pdf", "page": 11, "page_end": 17},
+              "x-001": {"file": "Додаткова.docx", "page": 1, "page_end": 5}}
+    assert ev.source_chunks({"sources": [{"file": "Lab_3.pdf", "page": 11}]}, chunks) == ["lab-3-002", "lab-3-003"]
+    assert ev.source_chunks({"sources": [{"file": "Додаткова.pdf", "page": "2-3"}]}, chunks) == ["x-001"]
+    assert ev.source_chunks({"sources": [{"chunk_id": "lab-3-002"}]}, chunks) == ["lab-3-002"]
 
 
 def test_questions_file_is_well_formed():
@@ -76,8 +111,31 @@ def test_questions_file_is_well_formed():
     qs = yaml.safe_load(path.read_text(encoding="utf-8"))["questions"]
     assert len({q["id"] for q in qs}) == len(qs)
     counts = {t: sum(q["type"] == t for q in qs) for t in ("factual", "multihop", "unanswerable")}
-    assert counts == {"factual": 15, "multihop": 15, "unanswerable": 10}
+    assert counts["factual"] >= 15 and counts["multihop"] >= 15 and counts["unanswerable"] >= 10
+    assert {q.get("panel", "accepted") for q in qs} <= {"accepted", "arbitrated", "disputed"}
     for q in qs:
         assert q["question"].strip() and q["reference"].strip()
         if q["type"] != "unanswerable":
             assert q.get("sources"), q["id"]
+
+
+def test_apply_reference_panel(tmp_path):
+    qpath, dpath = tmp_path / "q.yaml", tmp_path / "a.yaml"
+    qpath.write_text("# шапка\n" + yaml.safe_dump({"questions": [
+        {"id": "f01", "type": "factual", "question": "?", "reference": "стара", "sources": [{"chunk_id": "x-001"}]},
+        {"id": "u01", "type": "unanswerable", "question": "?", "reference": "немає", "sources": []},
+        {"id": "m01", "type": "multihop", "question": "?", "reference": "щось", "sources": []}]},
+        allow_unicode=True), encoding="utf-8")
+    dpath.write_text(yaml.safe_dump({"decisions": [
+        {"id": "f01", "decision": "accepted", "agreeing": ["V1", "V2"], "answerable": True,
+         "reference": "нова", "sources": [{"file": "Lab_3.pdf", "page": 4}]},
+        {"id": "u01", "decision": "arbitrated", "agreeing": [], "answerable": True, "reference": "є"},
+        {"id": "m01", "decision": "disputed", "answerable": False, "reference": "В джерелах цього немає"}]},
+        allow_unicode=True), encoding="utf-8")
+    stats = ev.apply_reference_panel(qpath, dpath)
+    qs = {q["id"]: q for q in yaml.safe_load(qpath.read_text(encoding="utf-8"))["questions"]}
+    assert qs["f01"]["reference"] == "нова" and qs["f01"]["reference_draft"] == "стара"
+    assert {"file": "Lab_3.pdf", "page": 4} in qs["f01"]["sources"]
+    assert qs["u01"]["type"] == "factual" and qs["u01"]["type_original"] == "unanswerable"
+    assert qs["m01"]["panel"] == "disputed" and qs["m01"]["checked"] is False
+    assert stats["type_changed"] == ["u01", "m01"] and qpath.read_text(encoding="utf-8").startswith("# шапка")
