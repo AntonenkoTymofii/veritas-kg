@@ -26,7 +26,9 @@ MCP-сервер veritas-kg: search_concepts · get_neighbors · get_source
 ## 1. Встановлення (один раз)
 
 Потрібні: Python 3.11+, Docker Desktop, для DOCX — Microsoft Word (конвертація DOCX→PDF, щоб
-номери сторінок були справжні). Команди нижче — для Git Bash на Windows.
+номери сторінок були справжні). Для слайдів, де текст лише картинкою, — Tesseract OCR з українською
+мовою (`scoop install tesseract tesseract-languages`; шлях до мовних моделей — `TESSDATA_PREFIX`).
+Без Tesseract ingest працює, просто без OCR. Команди нижче — для Git Bash на Windows.
 
 ```bash
 # 1) віртуальне середовище і залежності
