@@ -11,6 +11,7 @@ dependencies = [
     "neo4j>=5.20",
     "python-dotenv>=1.0",
     "mcp>=1.0",
+    "fastembed>=0.4",
     "pywin32>=306; sys_platform == 'win32'",
 ]
 
