@@ -1,0 +1,30 @@
+chunk_id: lab-1-003
+annotator: annotator2
+entities:
+- type: Topic
+  name: Автоматичне призначення IP-адрес
+- type: Topic
+  name: Збереження і завантаження топології Mininet
+- type: Topic
+  name: Налаштування маршрутизатора r1
+- type: Tool
+  name: Mininet
+- type: Tool
+  name: MiniEdit
+- type: Tool
+  name: zebra
+- type: Tool
+  name: vtysh
+relations:
+- type: USES
+  from: Автоматичне призначення IP-адрес
+  to: Mininet
+- type: USES
+  from: Збереження і завантаження топології Mininet
+  to: MiniEdit
+- type: USES
+  from: Налаштування маршрутизатора r1
+  to: zebra
+- type: USES
+  from: Налаштування маршрутизатора r1
+  to: vtysh

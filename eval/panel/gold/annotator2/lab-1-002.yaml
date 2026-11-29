@@ -1,0 +1,24 @@
+chunk_id: lab-1-002
+annotator: annotator2
+entities:
+- type: Topic
+  name: Перевірка підключення
+- type: Topic
+  name: Створення і імітація мережі в Mininet за допомогою графічного інтерфейсу
+- type: Concept
+  name: Контролер
+- type: Tool
+  name: Mininet
+- type: Tool
+  name: MiniEdit
+- type: Tool
+  name: ICMP
+- type: Tool
+  name: ping
+relations:
+- type: USES
+  from: Створення і імітація мережі в Mininet за допомогою графічного інтерфейсу
+  to: MiniEdit
+- type: USES
+  from: Перевірка підключення
+  to: ping

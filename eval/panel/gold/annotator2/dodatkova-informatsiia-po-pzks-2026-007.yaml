@@ -1,0 +1,23 @@
+chunk_id: dodatkova-informatsiia-po-pzks-2026-007
+annotator: annotator2
+entities:
+- type: Topic
+  name: Характеристики графа завдань
+- type: Concept
+  name: Динамічне планування
+- type: Concept
+  name: Статичне планування
+- type: Concept
+  name: Балансове планування
+- type: Concept
+  name: Централізована диспетчеризація
+- type: Concept
+  name: Децентралізована диспетчеризація
+- type: Concept
+  name: Критичний шлях
+- type: Concept
+  name: Ширина графа
+relations:
+- type: INTRODUCES
+  from: Характеристики графа завдань
+  to: Критичний шлях

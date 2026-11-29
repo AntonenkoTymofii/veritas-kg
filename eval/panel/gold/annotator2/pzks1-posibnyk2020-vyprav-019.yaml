@@ -1,0 +1,41 @@
+chunk_id: pzks1-posibnyk2020-vyprav-019
+annotator: annotator2
+entities:
+- type: Topic
+  name: Автоматичне розпаралелювання програм
+- type: Topic
+  name: Розпаралелювання лінійних програм
+- type: Concept
+  name: Автоматичне розпаралелювання
+- type: Concept
+  name: Лінійна програма
+- type: Concept
+  name: Інформаційний граф
+- type: Concept
+  name: Граф паралельної форми
+- type: Concept
+  name: Інформаційна незалежність
+- type: Concept
+  name: Незалежність по пам'яті
+relations:
+- type: PART_OF
+  from: Розпаралелювання лінійних програм
+  to: Автоматичне розпаралелювання програм
+- type: INTRODUCES
+  from: Автоматичне розпаралелювання програм
+  to: Автоматичне розпаралелювання
+- type: INTRODUCES
+  from: Розпаралелювання лінійних програм
+  to: Лінійна програма
+- type: INTRODUCES
+  from: Розпаралелювання лінійних програм
+  to: Інформаційний граф
+- type: INTRODUCES
+  from: Розпаралелювання лінійних програм
+  to: Граф паралельної форми
+- type: INTRODUCES
+  from: Розпаралелювання лінійних програм
+  to: Інформаційна незалежність
+- type: INTRODUCES
+  from: Розпаралелювання лінійних програм
+  to: Незалежність по пам'яті

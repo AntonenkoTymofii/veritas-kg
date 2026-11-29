@@ -1,0 +1,321 @@
+# Арбітраж двох незалежних анотаторів: збіг за типом і нормалізованою назвою,
+# розбіжності вирішені за текстом фрагмента і правилами ontology.yaml.
+# agreement = |both| / |union|.
+chunks:
+  389a01ab0cc82040dfe172f94d1af720-001:
+    entities:
+      both: 8
+      only1_kept: 0
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 1.0
+    relations:
+      both: 9
+      only1_kept: 0
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 1.0
+  389a01ab0cc82040dfe172f94d1af720-004:
+    entities:
+      both: 20
+      only1_kept: 0
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 1.0
+    relations:
+      both: 20
+      only1_kept: 1
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.952
+  dodatkova-informatsiia-po-pzks-2026-002:
+    entities:
+      both: 11
+      only1_kept: 3
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.786
+    relations:
+      both: 6
+      only1_kept: 11
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.353
+  dodatkova-informatsiia-po-pzks-2026-006:
+    entities:
+      both: 7
+      only1_kept: 5
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.583
+    relations:
+      both: 1
+      only1_kept: 3
+      only1_dropped: 2
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.167
+  dodatkova-informatsiia-po-pzks-2026-007:
+    entities:
+      both: 8
+      only1_kept: 3
+      only1_dropped: 2
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.615
+    relations:
+      both: 1
+      only1_kept: 5
+      only1_dropped: 2
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.125
+  dodatkova-informatsiia-po-pzks-2026-008:
+    entities:
+      both: 4
+      only1_kept: 4
+      only1_dropped: 4
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.333
+    relations:
+      both: 0
+      only1_kept: 5
+      only1_dropped: 4
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.0
+  lab-1-001:
+    entities:
+      both: 11
+      only1_kept: 4
+      only1_dropped: 4
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.579
+    relations:
+      both: 8
+      only1_kept: 9
+      only1_dropped: 1
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.444
+  lab-1-002:
+    entities:
+      both: 7
+      only1_kept: 3
+      only1_dropped: 1
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.636
+    relations:
+      both: 2
+      only1_kept: 10
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.167
+  lab-1-003:
+    entities:
+      both: 6
+      only1_kept: 6
+      only1_dropped: 5
+      only2_kept: 0
+      only2_dropped: 1
+      agreement: 0.333
+    relations:
+      both: 2
+      only1_kept: 14
+      only1_dropped: 3
+      only2_kept: 0
+      only2_dropped: 2
+      agreement: 0.095
+  lab-1-004:
+    entities:
+      both: 4
+      only1_kept: 3
+      only1_dropped: 3
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.4
+    relations:
+      both: 2
+      only1_kept: 7
+      only1_dropped: 2
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.182
+  lab-2-003:
+    entities:
+      both: 7
+      only1_kept: 5
+      only1_dropped: 2
+      only2_kept: 1
+      only2_dropped: 0
+      agreement: 0.467
+    relations:
+      both: 2
+      only1_kept: 14
+      only1_dropped: 0
+      only2_kept: 1
+      only2_dropped: 0
+      agreement: 0.118
+  lab1-ai-001:
+    entities:
+      both: 4
+      only1_kept: 3
+      only1_dropped: 0
+      only2_kept: 2
+      only2_dropped: 0
+      agreement: 0.444
+    relations:
+      both: 1
+      only1_kept: 3
+      only1_dropped: 1
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.2
+  lab4-ai-001:
+    entities:
+      both: 5
+      only1_kept: 0
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 1.0
+    relations:
+      both: 4
+      only1_kept: 0
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 1.0
+  pzks-laboratorni-001:
+    entities:
+      both: 2
+      only1_kept: 4
+      only1_dropped: 2
+      only2_kept: 1
+      only2_dropped: 0
+      agreement: 0.222
+    relations:
+      both: 0
+      only1_kept: 4
+      only1_dropped: 0
+      only2_kept: 1
+      only2_dropped: 0
+      agreement: 0.0
+  pzks1-lektsiia-1-2-slaidy-2026-003:
+    entities:
+      both: 4
+      only1_kept: 0
+      only1_dropped: 8
+      only2_kept: 3
+      only2_dropped: 0
+      agreement: 0.267
+    relations:
+      both: 1
+      only1_kept: 0
+      only1_dropped: 6
+      only2_kept: 2
+      only2_dropped: 0
+      agreement: 0.111
+  pzks1-lektsiia-1-2-slaidy-2026-004:
+    entities:
+      both: 11
+      only1_kept: 5
+      only1_dropped: 1
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.647
+    relations:
+      both: 6
+      only1_kept: 8
+      only1_dropped: 2
+      only2_kept: 1
+      only2_dropped: 0
+      agreement: 0.353
+  pzks1-posibnyk2020-vyprav-002:
+    entities:
+      both: 11
+      only1_kept: 1
+      only1_dropped: 1
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.846
+    relations:
+      both: 9
+      only1_kept: 1
+      only1_dropped: 1
+      only2_kept: 1
+      only2_dropped: 0
+      agreement: 0.75
+  pzks1-posibnyk2020-vyprav-012:
+    entities:
+      both: 9
+      only1_kept: 4
+      only1_dropped: 0
+      only2_kept: 1
+      only2_dropped: 0
+      agreement: 0.643
+    relations:
+      both: 6
+      only1_kept: 5
+      only1_dropped: 3
+      only2_kept: 3
+      only2_dropped: 0
+      agreement: 0.353
+  pzks1-posibnyk2020-vyprav-019:
+    entities:
+      both: 8
+      only1_kept: 8
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.5
+    relations:
+      both: 7
+      only1_kept: 11
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.389
+  pzks1-posibnyk2020-vyprav-025:
+    entities:
+      both: 7
+      only1_kept: 3
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.7
+    relations:
+      both: 4
+      only1_kept: 7
+      only1_dropped: 0
+      only2_kept: 0
+      only2_dropped: 0
+      agreement: 0.364
+totals:
+  entities:
+    both: 154
+    only1_kept: 64
+    only1_dropped: 33
+    only2_kept: 8
+    only2_dropped: 1
+    agreement_pooled: 0.592
+    agreement_mean: 0.6
+  relations:
+    both: 91
+    only1_kept: 118
+    only1_dropped: 27
+    only2_kept: 9
+    only2_dropped: 2
+    agreement_pooled: 0.368
+    agreement_mean: 0.356

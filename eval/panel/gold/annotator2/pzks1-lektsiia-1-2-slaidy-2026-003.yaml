@@ -1,0 +1,27 @@
+chunk_id: pzks1-lektsiia-1-2-slaidy-2026-003
+annotator: annotator2
+entities:
+- type: Topic
+  name: Рейтинг ТОР-500
+- type: Topic
+  name: Найважливіші характеристики комп'ютерних систем
+- type: Topic
+  name: Класифікація комп'ютерних систем
+- type: Concept
+  name: Rmax
+- type: Concept
+  name: Rpeak
+- type: Concept
+  name: Діаметр системи
+- type: Tool
+  name: HPL (High-Performance Linpack)
+relations:
+- type: INTRODUCES
+  from: Рейтинг ТОР-500
+  to: Rmax
+- type: INTRODUCES
+  from: Рейтинг ТОР-500
+  to: Rpeak
+- type: USES
+  from: Rmax
+  to: HPL (High-Performance Linpack)

@@ -6,7 +6,7 @@
 chunk_id: 389a01ab0cc82040dfe172f94d1af720-004
 file: 389a01ab0cc82040dfe172f94d1af720.pdf
 pages: 16-21
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Concept
@@ -38,8 +38,6 @@ entities:
 - type: Concept
   name: Надійність
 - type: Concept
-  name: Набір даних
-- type: Concept
   name: Навчання без учителя
 - type: Concept
   name: Навчання з підкріпленням
@@ -49,6 +47,8 @@ entities:
   name: Напівструктуровані дані
 - type: Concept
   name: Наука про дані
+- type: Concept
+  name: Набір даних
 relations:
 - type: RELATED_TO
   from: Кластеризація
@@ -62,9 +62,6 @@ relations:
 - type: RELATED_TO
   from: Людські цінності
   to: Людиноцентричний ШІ
-- type: DEPENDS_ON
-  from: Людиноцентричний ШІ
-  to: Людські цінності
 - type: RELATED_TO
   from: Людина в циклі
   to: Людина над циклом
@@ -113,3 +110,6 @@ relations:
 - type: RELATED_TO
   from: Навчання з підкріпленням
   to: Навчання з учителем
+- type: DEPENDS_ON
+  from: Людиноцентричний ШІ
+  to: Людські цінності

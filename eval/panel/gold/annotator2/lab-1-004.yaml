@@ -1,0 +1,18 @@
+chunk_id: lab-1-004
+annotator: annotator2
+entities:
+- type: Topic
+  name: Налаштування інтерфейсу маршрутизатора
+- type: Topic
+  name: Перевірка конфігурації маршрутизатора r1
+- type: Tool
+  name: zebra
+- type: Tool
+  name: vtysh
+relations:
+- type: USES
+  from: Налаштування інтерфейсу маршрутизатора
+  to: zebra
+- type: USES
+  from: Налаштування інтерфейсу маршрутизатора
+  to: vtysh

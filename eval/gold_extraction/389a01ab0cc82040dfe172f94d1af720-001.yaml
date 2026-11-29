@@ -6,7 +6,7 @@
 chunk_id: 389a01ab0cc82040dfe172f94d1af720-001
 file: 389a01ab0cc82040dfe172f94d1af720.pdf
 pages: 1-6
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Concept

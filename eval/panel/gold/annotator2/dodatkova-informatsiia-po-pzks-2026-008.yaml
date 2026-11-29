@@ -1,0 +1,12 @@
+chunk_id: dodatkova-informatsiia-po-pzks-2026-008
+annotator: annotator2
+entities:
+- type: Topic
+  name: Алгоритми призначення
+- type: Concept
+  name: Ранній термін виконання вершини
+- type: Concept
+  name: Пізній термін виконання вершини
+- type: Concept
+  name: Діаметр системи
+relations: []

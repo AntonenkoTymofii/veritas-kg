@@ -6,7 +6,7 @@
 chunk_id: pzks1-lektsiia-1-2-slaidy-2026-004
 file: ПЗКС1-Лекція 1-2(слайди)2026.docx
 pages: 15-23
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Topic
@@ -14,21 +14,25 @@ entities:
 - type: Concept
   name: Система, що керується потоком даних (Dataflow)
 - type: Concept
-  name: Система, що керується потоком команд
-- type: Concept
   name: ОКМД (SIMD)
 - type: Concept
   name: МКМД (MIMD)
 - type: Concept
   name: СНКС (VLIW)
 - type: Concept
-  name: Конвеєрна система
+  name: Асоціативна пам'ять
 - type: Concept
-  name: Матрична (векторно-паралельна) архітектура
+  name: Топологія «Метелик» (Butterfly)
+- type: Concept
+  name: Топологія «товсте дерево» (Fat tree)
+- type: Concept
+  name: Система, що керується потоком команд
+- type: Concept
+  name: Конвеєрна система
 - type: Concept
   name: Асоціативна ПКС
 - type: Concept
-  name: Асоціативна пам'ять
+  name: Матрична (векторно-паралельна) архітектура
 - type: Concept
   name: Векторне розширення інструкцій
 - type: Concept
@@ -37,12 +41,6 @@ entities:
   name: Конвеєр зі статичною перебудовою такту
 - type: Concept
   name: Конвеєр з динамічною перебудовою такту
-- type: Concept
-  name: Топологія «Метелик» (Butterfly)
-- type: Concept
-  name: Топологія «Товсте дерево» (Fat tree)
-- type: Concept
-  name: Тороїдальна топологія
 relations:
 - type: IS_A
   from: ОКМД (SIMD)
@@ -56,6 +54,12 @@ relations:
 - type: IS_A
   from: Конвеєрна система
   to: Система, що керується потоком команд
+- type: INTRODUCES
+  from: Типові топології КС
+  to: Топологія «Метелик» (Butterfly)
+- type: INTRODUCES
+  from: Типові топології КС
+  to: Топологія «товсте дерево» (Fat tree)
 - type: IS_A
   from: Матрична (векторно-паралельна) архітектура
   to: ОКМД (SIMD)
@@ -65,9 +69,6 @@ relations:
 - type: RELATED_TO
   from: Асоціативна ПКС
   to: Матрична (векторно-паралельна) архітектура
-- type: DEPENDS_ON
-  from: Асоціативна ПКС
-  to: Асоціативна пам'ять
 - type: RELATED_TO
   from: Система, що керується потоком даних (Dataflow)
   to: Асоціативна пам'ять
@@ -83,12 +84,6 @@ relations:
 - type: IS_A
   from: Конвеєр з динамічною перебудовою такту
   to: Конвеєрна система
-- type: INTRODUCES
-  from: Типові топології КС
-  to: Топологія «Метелик» (Butterfly)
-- type: INTRODUCES
-  from: Типові топології КС
-  to: Топологія «Товсте дерево» (Fat tree)
-- type: INTRODUCES
-  from: Типові топології КС
-  to: Тороїдальна топологія
+- type: RELATED_TO
+  from: Асоціативна ПКС
+  to: Асоціативна пам'ять

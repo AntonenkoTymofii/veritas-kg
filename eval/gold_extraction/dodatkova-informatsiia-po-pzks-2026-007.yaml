@@ -6,7 +6,7 @@
 chunk_id: dodatkova-informatsiia-po-pzks-2026-007
 file: Додаткова інформація по ПЗКС-2026.docx
 pages: 23-26
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Topic
@@ -22,29 +22,19 @@ entities:
 - type: Concept
   name: Децентралізована диспетчеризація
 - type: Concept
+  name: Критичний шлях
+- type: Concept
+  name: Ширина графа
+- type: Concept
   name: Формування черги обчислювальних робіт
 - type: Concept
   name: Призначення обчислювальних робіт на процесори
 - type: Concept
   name: Граф задач
-- type: Concept
-  name: Критичний шлях
-- type: Concept
-  name: Ранній термін виконання
-- type: Concept
-  name: Пізній термін виконання
-- type: Concept
-  name: Ширина графа
 relations:
 - type: INTRODUCES
   from: Характеристики графа завдань
   to: Критичний шлях
-- type: INTRODUCES
-  from: Характеристики графа завдань
-  to: Ранній термін виконання
-- type: INTRODUCES
-  from: Характеристики графа завдань
-  to: Пізній термін виконання
 - type: RELATED_TO
   from: Балансове планування
   to: Динамічне планування

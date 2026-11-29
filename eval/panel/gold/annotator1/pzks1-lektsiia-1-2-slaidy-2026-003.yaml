@@ -1,0 +1,57 @@
+# Ручна розмітка фрагмента pzks1-lektsiia-1-2-slaidy-2026-003.
+# Текст: python -m kg.pipeline show pzks1-lektsiia-1-2-slaidy-2026-003
+# entities: - {type: Concept, name: "..."}   (типи з ontology.yaml)
+# relations: - {type: USES, from: "назва", to: "назва"}
+# Розмічайте САМОСТІЙНО, не дивлячись у data/extracted. Після завершення done: true.
+chunk_id: pzks1-lektsiia-1-2-slaidy-2026-003
+file: ПЗКС1-Лекція 1-2(слайди)2026.docx
+pages: 7-16
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Topic
+  name: Класифікація сучасних КС
+- type: Concept
+  name: Реальна продуктивність (Rmax)
+- type: Concept
+  name: Теоретична пікова продуктивність (Rpeak)
+- type: Concept
+  name: Топологія Dragonfly
+- type: Tool
+  name: High-Performance Linpack (HPL)
+- type: Tool
+  name: Frontier
+- type: Tool
+  name: Fugaku
+- type: Concept
+  name: Система, що керується потоком даних (Dataflow)
+- type: Concept
+  name: Система, що керується потоком команд
+- type: Concept
+  name: ОКМД (SIMD)
+- type: Concept
+  name: МКМД (MIMD)
+- type: Concept
+  name: СНКС (VLIW)
+relations:
+- type: USES
+  from: Реальна продуктивність (Rmax)
+  to: High-Performance Linpack (HPL)
+- type: RELATED_TO
+  from: Реальна продуктивність (Rmax)
+  to: Теоретична пікова продуктивність (Rpeak)
+- type: INTRODUCES
+  from: Класифікація сучасних КС
+  to: Система, що керується потоком даних (Dataflow)
+- type: INTRODUCES
+  from: Класифікація сучасних КС
+  to: Система, що керується потоком команд
+- type: INTRODUCES
+  from: Класифікація сучасних КС
+  to: ОКМД (SIMD)
+- type: INTRODUCES
+  from: Класифікація сучасних КС
+  to: МКМД (MIMD)
+- type: INTRODUCES
+  from: Класифікація сучасних КС
+  to: СНКС (VLIW)

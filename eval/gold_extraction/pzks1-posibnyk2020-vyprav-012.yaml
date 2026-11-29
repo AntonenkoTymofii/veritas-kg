@@ -6,75 +6,77 @@
 chunk_id: pzks1-posibnyk2020-vyprav-012
 file: ПЗКС1_посібник2020-виправ.docx
 pages: 36-40
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Topic
   name: Паралельні операції
-- type: Topic
-  name: Функції згортки
-- type: Topic
-  name: Оператори COMMUNICATION
 - type: Tool
   name: Parallaxis
-- type: Concept
-  name: Векторні дані
-- type: Concept
-  name: Віртуальний ПЕ
 - type: Concept
   name: Функція згортки (REDUCE)
 - type: Concept
   name: Регулярні зв'язки (Regular communication)
 - type: Concept
   name: Універсальні зв'язки (General communication)
+- type: Topic
+  name: Оператори COMMUNICATION
+- type: Concept
+  name: MOVE
+- type: Concept
+  name: RECEIVE
+- type: Concept
+  name: SEND
+- type: Topic
+  name: Функції згортки
+- type: Concept
+  name: Векторні дані
+- type: Concept
+  name: Віртуальний ПЕ
 - type: Concept
   name: Непряма адресація
-- type: Concept
-  name: Функція MOVE
-- type: Concept
-  name: Функція RECEIVE
-- type: Concept
-  name: Процедура SEND
+- type: Topic
+  name: Регулярні зв'язки
 relations:
 - type: USES
   from: Оператори COMMUNICATION
   to: Parallaxis
-- type: INTRODUCES
-  from: Паралельні операції
-  to: Векторні дані
-- type: INTRODUCES
-  from: Функції згортки
-  to: Функція згортки (REDUCE)
 - type: INTRODUCES
   from: Оператори COMMUNICATION
   to: Регулярні зв'язки (Regular communication)
 - type: INTRODUCES
   from: Оператори COMMUNICATION
   to: Універсальні зв'язки (General communication)
+- type: IS_A
+  from: MOVE
+  to: Регулярні зв'язки (Regular communication)
+- type: IS_A
+  from: RECEIVE
+  to: Регулярні зв'язки (Regular communication)
+- type: IS_A
+  from: SEND
+  to: Регулярні зв'язки (Regular communication)
 - type: INTRODUCES
-  from: Оператори COMMUNICATION
-  to: Функція MOVE
+  from: Паралельні операції
+  to: Векторні дані
 - type: INTRODUCES
-  from: Оператори COMMUNICATION
-  to: Функція RECEIVE
-- type: INTRODUCES
-  from: Оператори COMMUNICATION
-  to: Процедура SEND
+  from: Функції згортки
+  to: Функція згортки (REDUCE)
 - type: RELATED_TO
   from: Функція згортки (REDUCE)
   to: Векторні дані
 - type: RELATED_TO
   from: Універсальні зв'язки (General communication)
   to: Непряма адресація
-- type: IS_A
-  from: Функція MOVE
-  to: Регулярні зв'язки (Regular communication)
-- type: IS_A
-  from: Функція RECEIVE
-  to: Регулярні зв'язки (Regular communication)
-- type: IS_A
-  from: Процедура SEND
-  to: Регулярні зв'язки (Regular communication)
 - type: RELATED_TO
-  from: Функція MOVE
+  from: MOVE
   to: Віртуальний ПЕ
+- type: INTRODUCES
+  from: Регулярні зв'язки
+  to: MOVE
+- type: INTRODUCES
+  from: Регулярні зв'язки
+  to: SEND
+- type: INTRODUCES
+  from: Регулярні зв'язки
+  to: RECEIVE

@@ -6,7 +6,7 @@
 chunk_id: lab-1-001
 file: Lab_1.pdf
 pages: 1-6
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Lab
@@ -15,38 +15,30 @@ entities:
   name: Вступ до Mininet
 - type: Topic
   name: Виклик Mininet за допомогою CLI
-- type: Topic
-  name: Виклик Mininet, використовуючи топологію за замовчуванням
 - type: Tool
   name: Mininet
 - type: Tool
   name: Containernet
 - type: Tool
   name: Docker
-- type: Tool
-  name: OpenFlow
-- type: Tool
-  name: Термінал Linux
-- type: Tool
-  name: ARP
-- type: Concept
-  name: Програмно-визначена мережа (SDN)
 - type: Concept
   name: Мережевий простір імен
 - type: Concept
-  name: Контейнер
-- type: Concept
-  name: Віртуальний Ethernet (veth)
+  name: Віртуальний Ethernet-зв'язок (veth)
 - type: Concept
   name: Емуляція мережі
 - type: Concept
   name: Інтерфейс командного рядка (CLI)
 - type: Concept
-  name: Графічний інтерфейс користувача (GUI)
+  name: Контролер
+- type: Topic
+  name: Виклик Mininet, використовуючи топологію за замовчуванням
+- type: Tool
+  name: Термінал Linux
+- type: Concept
+  name: Контейнер
 - type: Concept
   name: Мінімальна топологія
-- type: Concept
-  name: Контролер
 relations:
 - type: USES
   from: 'Лабораторна робота 1: Знайомство з Mininet'
@@ -54,6 +46,24 @@ relations:
 - type: USES
   from: 'Лабораторна робота 1: Знайомство з Mininet'
   to: Containernet
+- type: USES
+  from: Вступ до Mininet
+  to: Mininet
+- type: USES
+  from: Виклик Mininet за допомогою CLI
+  to: Mininet
+- type: INTRODUCES
+  from: Вступ до Mininet
+  to: Мережевий простір імен
+- type: INTRODUCES
+  from: Вступ до Mininet
+  to: Віртуальний Ethernet-зв'язок (veth)
+- type: INTRODUCES
+  from: Вступ до Mininet
+  to: Емуляція мережі
+- type: INTRODUCES
+  from: Виклик Mininet за допомогою CLI
+  to: Інтерфейс командного рядка (CLI)
 - type: USES
   from: 'Лабораторна робота 1: Знайомство з Mininet'
   to: Docker
@@ -66,36 +76,15 @@ relations:
 - type: PRACTICES
   from: 'Лабораторна робота 1: Знайомство з Mininet'
   to: Інтерфейс командного рядка (CLI)
-- type: PRACTICES
-  from: 'Лабораторна робота 1: Знайомство з Mininet'
-  to: Графічний інтерфейс користувача (GUI)
 - type: PART_OF
   from: Виклик Mininet, використовуючи топологію за замовчуванням
   to: Виклик Mininet за допомогою CLI
-- type: USES
-  from: Вступ до Mininet
-  to: Mininet
-- type: USES
-  from: Виклик Mininet за допомогою CLI
-  to: Mininet
 - type: USES
   from: Виклик Mininet за допомогою CLI
   to: Термінал Linux
 - type: INTRODUCES
   from: Вступ до Mininet
-  to: Мережевий простір імен
-- type: INTRODUCES
-  from: Вступ до Mininet
   to: Контейнер
-- type: INTRODUCES
-  from: Вступ до Mininet
-  to: Віртуальний Ethernet (veth)
-- type: INTRODUCES
-  from: Вступ до Mininet
-  to: Емуляція мережі
-- type: INTRODUCES
-  from: Виклик Mininet за допомогою CLI
-  to: Інтерфейс командного рядка (CLI)
 - type: INTRODUCES
   from: Виклик Mininet, використовуючи топологію за замовчуванням
   to: Мінімальна топологія

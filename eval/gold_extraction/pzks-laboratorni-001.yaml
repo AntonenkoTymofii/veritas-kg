@@ -6,7 +6,7 @@
 chunk_id: pzks-laboratorni-001
 file: PZKS-лабораторні.docx
 pages: 1-6
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Concept
@@ -21,10 +21,8 @@ entities:
   name: Семантичний аналізатор
 - type: Concept
   name: Генерація коду
-- type: Concept
-  name: Розпаралелювання обчислень
-- type: Concept
-  name: Дрібнозернистий паралелізм
+- type: Topic
+  name: Загальні теоретичні відомості
 relations:
 - type: RELATED_TO
   from: Лексичний аналізатор
@@ -37,4 +35,7 @@ relations:
   to: Компіляція
 - type: RELATED_TO
   from: Генерація коду
+  to: Компіляція
+- type: INTRODUCES
+  from: Загальні теоретичні відомості
   to: Компіляція

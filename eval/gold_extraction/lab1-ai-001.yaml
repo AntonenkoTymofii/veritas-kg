@@ -6,7 +6,7 @@
 chunk_id: lab1-ai-001
 file: lab1-ai.pdf
 pages: 1-3
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Lab
@@ -16,13 +16,17 @@ entities:
 - type: Concept
   name: Машинне навчання
 - type: Concept
+  name: Класичне програмування
+- type: Concept
   name: Алгоритм машинного навчання
 - type: Concept
   name: Нейронна мережа
 - type: Concept
   name: Алгоритм
 - type: Concept
-  name: Класичне програмування
+  name: Штучний інтелект
+- type: Concept
+  name: Глибинне навчання
 relations:
 - type: PRACTICES
   from: 'ПР 1: Лінійна регресія'
@@ -35,7 +39,4 @@ relations:
   to: Лінійна регресія
 - type: RELATED_TO
   from: Класичне програмування
-  to: Машинне навчання
-- type: RELATED_TO
-  from: Алгоритм машинного навчання
   to: Машинне навчання

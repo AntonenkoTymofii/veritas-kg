@@ -1,0 +1,47 @@
+chunk_id: pzks1-lektsiia-1-2-slaidy-2026-004
+annotator: annotator2
+entities:
+- type: Topic
+  name: Типові топології КС
+- type: Concept
+  name: Системи, що керуються потоком даних (Dataflow)
+- type: Concept
+  name: Системи, що керуються потоком команд
+- type: Concept
+  name: ОКМД (SIMD)
+- type: Concept
+  name: Конвеєрні системи (pipeline)
+- type: Concept
+  name: СНКС (VLIW)
+- type: Concept
+  name: МКМД (MIMD)
+- type: Concept
+  name: Асоціативні ПКС
+- type: Concept
+  name: Асоціативна пам'ять
+- type: Concept
+  name: Топологія «метелик» (Butterfly)
+- type: Concept
+  name: Топологія «товсте дерево» (Fat tree)
+relations:
+- type: IS_A
+  from: ОКМД (SIMD)
+  to: Системи, що керуються потоком команд
+- type: IS_A
+  from: Конвеєрні системи (pipeline)
+  to: Системи, що керуються потоком команд
+- type: IS_A
+  from: СНКС (VLIW)
+  to: Системи, що керуються потоком команд
+- type: IS_A
+  from: МКМД (MIMD)
+  to: Системи, що керуються потоком команд
+- type: INTRODUCES
+  from: Типові топології КС
+  to: Топологія «метелик» (Butterfly)
+- type: INTRODUCES
+  from: Типові топології КС
+  to: Топологія «товсте дерево» (Fat tree)
+- type: RELATED_TO
+  from: Асоціативні ПКС
+  to: Асоціативна пам'ять

@@ -6,7 +6,7 @@
 chunk_id: dodatkova-informatsiia-po-pzks-2026-008
 file: Додаткова інформація по ПЗКС-2026.docx
 pages: 26-28
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Topic
@@ -16,36 +16,16 @@ entities:
 - type: Concept
   name: Пізній термін виконання
 - type: Concept
+  name: Діаметр системи
+- type: Concept
   name: Критичний шлях
 - type: Concept
   name: Граф системи
 - type: Concept
-  name: Діаметр
-- type: Concept
   name: Відстань між ПЕ
 - type: Concept
   name: Час пересилань
-- type: Concept
-  name: Алгоритм випадкового призначення
-- type: Concept
-  name: Алгоритм призначення на перший звільнений процесор
-- type: Concept
-  name: Алгоритм призначення з урахуванням пріоритетів процесорів
-- type: Concept
-  name: Алгоритм сусіднього призначення
 relations:
-- type: INTRODUCES
-  from: Алгоритми призначення
-  to: Алгоритм випадкового призначення
-- type: INTRODUCES
-  from: Алгоритми призначення
-  to: Алгоритм призначення на перший звільнений процесор
-- type: INTRODUCES
-  from: Алгоритми призначення
-  to: Алгоритм призначення з урахуванням пріоритетів процесорів
-- type: INTRODUCES
-  from: Алгоритми призначення
-  to: Алгоритм сусіднього призначення
 - type: DEPENDS_ON
   from: Ранній термін виконання
   to: Критичний шлях
@@ -53,7 +33,7 @@ relations:
   from: Пізній термін виконання
   to: Критичний шлях
 - type: RELATED_TO
-  from: Діаметр
+  from: Діаметр системи
   to: Граф системи
 - type: RELATED_TO
   from: Відстань між ПЕ

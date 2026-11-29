@@ -6,17 +6,13 @@
 chunk_id: lab-1-002
 file: Lab_1.pdf
 pages: 6-12
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
-- type: Lab
-  name: 'Лабораторна робота 1: Знайомство з Mininet'
 - type: Topic
   name: Перевірка підключення
 - type: Topic
   name: Створення і імітація мережі в Mininet за допомогою графічного інтерфейсу
-- type: Topic
-  name: Побудова топології мережі
 - type: Tool
   name: Mininet
 - type: Tool
@@ -25,13 +21,21 @@ entities:
   name: ICMP
 - type: Tool
   name: ping
-- type: Tool
-  name: ifconfig
 - type: Concept
   name: Контролер
-- type: Concept
-  name: Інтерфейс зворотного зв'язку
+- type: Lab
+  name: 'Лабораторна робота 1: Знайомство з Mininet'
+- type: Topic
+  name: Побудова топології мережі
+- type: Tool
+  name: ifconfig
 relations:
+- type: USES
+  from: Перевірка підключення
+  to: ping
+- type: USES
+  from: Створення і імітація мережі в Mininet за допомогою графічного інтерфейсу
+  to: MiniEdit
 - type: USES
   from: 'Лабораторна робота 1: Знайомство з Mininet'
   to: Mininet
@@ -58,13 +62,7 @@ relations:
   to: Створення і імітація мережі в Mininet за допомогою графічного інтерфейсу
 - type: USES
   from: Перевірка підключення
-  to: ping
-- type: USES
-  from: Перевірка підключення
   to: ICMP
-- type: USES
-  from: Створення і імітація мережі в Mininet за допомогою графічного інтерфейсу
-  to: MiniEdit
 - type: USES
   from: Побудова топології мережі
   to: MiniEdit

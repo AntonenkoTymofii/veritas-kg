@@ -1,0 +1,13 @@
+chunk_id: pzks-laboratorni-001
+annotator: annotator2
+entities:
+- type: Topic
+  name: Загальні теоретичні відомості
+- type: Concept
+  name: Компіляція
+- type: Concept
+  name: Паралельна комп'ютерна система (ПКС)
+relations:
+- type: INTRODUCES
+  from: Загальні теоретичні відомості
+  to: Компіляція

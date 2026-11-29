@@ -1,0 +1,56 @@
+chunk_id: pzks1-posibnyk2020-vyprav-002
+annotator: annotator2
+entities:
+- type: Topic
+  name: Класифікація комп'ютерних систем
+- type: Concept
+  name: Паралельна комп'ютерна система (ПКС)
+- type: Concept
+  name: Кластерна мультикомп'ютерна система (КМС)
+- type: Concept
+  name: Розподілена система (РС)
+- type: Concept
+  name: Dataflow-система
+- type: Concept
+  name: Grid-система
+- type: Concept
+  name: Масштабованість
+- type: Concept
+  name: Симетричність систем
+- type: Concept
+  name: Зв'язність
+- type: Tool
+  name: Gigabit Ethernet
+- type: Tool
+  name: Infiniband
+relations:
+- type: INTRODUCES
+  from: Класифікація комп'ютерних систем
+  to: Паралельна комп'ютерна система (ПКС)
+- type: INTRODUCES
+  from: Класифікація комп'ютерних систем
+  to: Кластерна мультикомп'ютерна система (КМС)
+- type: INTRODUCES
+  from: Класифікація комп'ютерних систем
+  to: Розподілена система (РС)
+- type: INTRODUCES
+  from: Класифікація комп'ютерних систем
+  to: Dataflow-система
+- type: IS_A
+  from: Паралельна комп'ютерна система (ПКС)
+  to: Розподілена система (РС)
+- type: IS_A
+  from: Кластерна мультикомп'ютерна система (КМС)
+  to: Розподілена система (РС)
+- type: IS_A
+  from: Grid-система
+  to: Розподілена система (РС)
+- type: IS_A
+  from: Dataflow-система
+  to: Паралельна комп'ютерна система (ПКС)
+- type: USES
+  from: Кластерна мультикомп'ютерна система (КМС)
+  to: Gigabit Ethernet
+- type: USES
+  from: Кластерна мультикомп'ютерна система (КМС)
+  to: Infiniband

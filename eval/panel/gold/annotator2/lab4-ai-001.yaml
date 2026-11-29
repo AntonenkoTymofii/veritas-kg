@@ -1,0 +1,26 @@
+chunk_id: lab4-ai-001
+annotator: annotator2
+entities:
+- type: Lab
+  name: 'ПР 4: Розпізнавання жестів'
+- type: Concept
+  name: Багатокласова класифікація
+- type: Concept
+  name: Нейронна мережа
+- type: Tool
+  name: Kaggle
+- type: Tool
+  name: LaTeX
+relations:
+- type: USES
+  from: 'ПР 4: Розпізнавання жестів'
+  to: Kaggle
+- type: USES
+  from: 'ПР 4: Розпізнавання жестів'
+  to: LaTeX
+- type: PRACTICES
+  from: 'ПР 4: Розпізнавання жестів'
+  to: Багатокласова класифікація
+- type: PRACTICES
+  from: 'ПР 4: Розпізнавання жестів'
+  to: Нейронна мережа

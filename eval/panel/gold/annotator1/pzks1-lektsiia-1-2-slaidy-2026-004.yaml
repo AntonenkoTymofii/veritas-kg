@@ -1,0 +1,94 @@
+# Ручна розмітка фрагмента pzks1-lektsiia-1-2-slaidy-2026-004.
+# Текст: python -m kg.pipeline show pzks1-lektsiia-1-2-slaidy-2026-004
+# entities: - {type: Concept, name: "..."}   (типи з ontology.yaml)
+# relations: - {type: USES, from: "назва", to: "назва"}
+# Розмічайте САМОСТІЙНО, не дивлячись у data/extracted. Після завершення done: true.
+chunk_id: pzks1-lektsiia-1-2-slaidy-2026-004
+file: ПЗКС1-Лекція 1-2(слайди)2026.docx
+pages: 15-23
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Topic
+  name: Типові топології КС
+- type: Concept
+  name: Система, що керується потоком даних (Dataflow)
+- type: Concept
+  name: Система, що керується потоком команд
+- type: Concept
+  name: ОКМД (SIMD)
+- type: Concept
+  name: МКМД (MIMD)
+- type: Concept
+  name: СНКС (VLIW)
+- type: Concept
+  name: Конвеєрна система
+- type: Concept
+  name: Матрична (векторно-паралельна) архітектура
+- type: Concept
+  name: Асоціативна ПКС
+- type: Concept
+  name: Асоціативна пам'ять
+- type: Concept
+  name: Векторне розширення інструкцій
+- type: Concept
+  name: Конвеєр з постійним тактом
+- type: Concept
+  name: Конвеєр зі статичною перебудовою такту
+- type: Concept
+  name: Конвеєр з динамічною перебудовою такту
+- type: Concept
+  name: Топологія «Метелик» (Butterfly)
+- type: Concept
+  name: Топологія «Товсте дерево» (Fat tree)
+- type: Concept
+  name: Тороїдальна топологія
+relations:
+- type: IS_A
+  from: ОКМД (SIMD)
+  to: Система, що керується потоком команд
+- type: IS_A
+  from: МКМД (MIMD)
+  to: Система, що керується потоком команд
+- type: IS_A
+  from: СНКС (VLIW)
+  to: Система, що керується потоком команд
+- type: IS_A
+  from: Конвеєрна система
+  to: Система, що керується потоком команд
+- type: IS_A
+  from: Матрична (векторно-паралельна) архітектура
+  to: ОКМД (SIMD)
+- type: IS_A
+  from: Асоціативна ПКС
+  to: ОКМД (SIMD)
+- type: RELATED_TO
+  from: Асоціативна ПКС
+  to: Матрична (векторно-паралельна) архітектура
+- type: DEPENDS_ON
+  from: Асоціативна ПКС
+  to: Асоціативна пам'ять
+- type: RELATED_TO
+  from: Система, що керується потоком даних (Dataflow)
+  to: Асоціативна пам'ять
+- type: RELATED_TO
+  from: Матрична (векторно-паралельна) архітектура
+  to: Векторне розширення інструкцій
+- type: IS_A
+  from: Конвеєр з постійним тактом
+  to: Конвеєрна система
+- type: IS_A
+  from: Конвеєр зі статичною перебудовою такту
+  to: Конвеєрна система
+- type: IS_A
+  from: Конвеєр з динамічною перебудовою такту
+  to: Конвеєрна система
+- type: INTRODUCES
+  from: Типові топології КС
+  to: Топологія «Метелик» (Butterfly)
+- type: INTRODUCES
+  from: Типові топології КС
+  to: Топологія «Товсте дерево» (Fat tree)
+- type: INTRODUCES
+  from: Типові топології КС
+  to: Тороїдальна топологія

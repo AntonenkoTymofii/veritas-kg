@@ -1,0 +1,51 @@
+chunk_id: pzks1-posibnyk2020-vyprav-012
+annotator: annotator2
+entities:
+- type: Topic
+  name: Паралельні операції
+- type: Topic
+  name: Оператори комунікації
+- type: Topic
+  name: Регулярні зв'язки
+- type: Concept
+  name: Функція згортки (REDUCE)
+- type: Concept
+  name: Регулярна комунікація (Regular communication)
+- type: Concept
+  name: Універсальна комунікація (General communication)
+- type: Concept
+  name: MOVE
+- type: Concept
+  name: SEND
+- type: Concept
+  name: RECEIVE
+- type: Tool
+  name: Parallaxis
+relations:
+- type: INTRODUCES
+  from: Оператори комунікації
+  to: Регулярна комунікація (Regular communication)
+- type: INTRODUCES
+  from: Оператори комунікації
+  to: Універсальна комунікація (General communication)
+- type: USES
+  from: Оператори комунікації
+  to: Parallaxis
+- type: INTRODUCES
+  from: Регулярні зв'язки
+  to: MOVE
+- type: INTRODUCES
+  from: Регулярні зв'язки
+  to: SEND
+- type: INTRODUCES
+  from: Регулярні зв'язки
+  to: RECEIVE
+- type: IS_A
+  from: MOVE
+  to: Регулярна комунікація (Regular communication)
+- type: IS_A
+  from: SEND
+  to: Регулярна комунікація (Regular communication)
+- type: IS_A
+  from: RECEIVE
+  to: Регулярна комунікація (Regular communication)

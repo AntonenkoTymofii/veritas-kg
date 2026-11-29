@@ -1,0 +1,50 @@
+chunk_id: lab-1-001
+annotator: annotator2
+entities:
+- type: Lab
+  name: 'Лабораторна робота 1: Знайомство з Mininet'
+- type: Topic
+  name: Вступ до Mininet
+- type: Topic
+  name: Виклик Mininet за допомогою CLI
+- type: Concept
+  name: Мережевий простір імен
+- type: Concept
+  name: Віртуальний Ethernet-зв'язок (veth)
+- type: Concept
+  name: Емуляція мережі
+- type: Concept
+  name: Інтерфейс командного рядка (CLI)
+- type: Concept
+  name: Контролер
+- type: Tool
+  name: Mininet
+- type: Tool
+  name: Containernet
+- type: Tool
+  name: Docker
+relations:
+- type: USES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: Mininet
+- type: USES
+  from: 'Лабораторна робота 1: Знайомство з Mininet'
+  to: Containernet
+- type: INTRODUCES
+  from: Вступ до Mininet
+  to: Мережевий простір імен
+- type: INTRODUCES
+  from: Вступ до Mininet
+  to: Віртуальний Ethernet-зв'язок (veth)
+- type: INTRODUCES
+  from: Вступ до Mininet
+  to: Емуляція мережі
+- type: USES
+  from: Вступ до Mininet
+  to: Mininet
+- type: USES
+  from: Виклик Mininet за допомогою CLI
+  to: Mininet
+- type: INTRODUCES
+  from: Виклик Mininet за допомогою CLI
+  to: Інтерфейс командного рядка (CLI)

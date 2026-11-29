@@ -1,0 +1,44 @@
+chunk_id: dodatkova-informatsiia-po-pzks-2026-002
+annotator: annotator2
+entities:
+- type: Topic
+  name: Функції розподілених ОС
+- type: Topic
+  name: Планування та організація паралельних процесів
+- type: Topic
+  name: Класифікація методів і задач планування
+- type: Concept
+  name: Статично розподілена конфігурація ОС
+- type: Concept
+  name: Планування (scheduling)
+- type: Concept
+  name: Диспетчеризація
+- type: Concept
+  name: Призначення (allocation)
+- type: Concept
+  name: Відображення (mapping)
+- type: Concept
+  name: Статичне планування
+- type: Concept
+  name: Динамічне планування
+- type: Tool
+  name: Helios
+relations:
+- type: INTRODUCES
+  from: Планування та організація паралельних процесів
+  to: Планування (scheduling)
+- type: INTRODUCES
+  from: Планування та організація паралельних процесів
+  to: Диспетчеризація
+- type: INTRODUCES
+  from: Планування та організація паралельних процесів
+  to: Призначення (allocation)
+- type: INTRODUCES
+  from: Планування та організація паралельних процесів
+  to: Відображення (mapping)
+- type: INTRODUCES
+  from: Класифікація методів і задач планування
+  to: Статичне планування
+- type: INTRODUCES
+  from: Класифікація методів і задач планування
+  to: Динамічне планування

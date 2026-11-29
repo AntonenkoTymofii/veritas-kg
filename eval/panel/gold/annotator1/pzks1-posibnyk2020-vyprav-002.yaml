@@ -1,0 +1,71 @@
+# Ручна розмітка фрагмента pzks1-posibnyk2020-vyprav-002.
+# Текст: python -m kg.pipeline show pzks1-posibnyk2020-vyprav-002
+# entities: - {type: Concept, name: "..."}   (типи з ontology.yaml)
+# relations: - {type: USES, from: "назва", to: "назва"}
+# Розмічайте САМОСТІЙНО, не дивлячись у data/extracted. Після завершення done: true.
+chunk_id: pzks1-posibnyk2020-vyprav-002
+file: ПЗКС1_посібник2020-виправ.docx
+pages: 5-10
+annotator: незалежний анотатор-модель (без доступу до витягування)
+done: true
+entities:
+- type: Topic
+  name: Класифікація сучасних комп'ютерних систем
+- type: Concept
+  name: Зв'язність
+- type: Concept
+  name: Масштабованість
+- type: Concept
+  name: Симетричність систем
+- type: Concept
+  name: Паралельна комп'ютерна система (ПКС)
+- type: Concept
+  name: Кластерна мультикомп'ютерна система (КМС)
+- type: Concept
+  name: Розподілена система (РС)
+- type: Concept
+  name: Grid-система
+- type: Concept
+  name: Система, що керується потоком даних (Dataflow)
+- type: Concept
+  name: Система, що керується потоком команд
+- type: Concept
+  name: Дрібнозернистий паралелізм
+- type: Tool
+  name: Gigabit Ethernet
+- type: Tool
+  name: Infiniband
+relations:
+- type: INTRODUCES
+  from: Класифікація сучасних комп'ютерних систем
+  to: Паралельна комп'ютерна система (ПКС)
+- type: INTRODUCES
+  from: Класифікація сучасних комп'ютерних систем
+  to: Кластерна мультикомп'ютерна система (КМС)
+- type: INTRODUCES
+  from: Класифікація сучасних комп'ютерних систем
+  to: Розподілена система (РС)
+- type: INTRODUCES
+  from: Класифікація сучасних комп'ютерних систем
+  to: Система, що керується потоком даних (Dataflow)
+- type: IS_A
+  from: Паралельна комп'ютерна система (ПКС)
+  to: Розподілена система (РС)
+- type: IS_A
+  from: Кластерна мультикомп'ютерна система (КМС)
+  to: Розподілена система (РС)
+- type: IS_A
+  from: Grid-система
+  to: Розподілена система (РС)
+- type: USES
+  from: Кластерна мультикомп'ютерна система (КМС)
+  to: Gigabit Ethernet
+- type: USES
+  from: Кластерна мультикомп'ютерна система (КМС)
+  to: Infiniband
+- type: RELATED_TO
+  from: Система, що керується потоком даних (Dataflow)
+  to: Дрібнозернистий паралелізм
+- type: RELATED_TO
+  from: Система, що керується потоком даних (Dataflow)
+  to: Система, що керується потоком команд

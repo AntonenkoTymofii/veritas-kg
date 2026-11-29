@@ -6,7 +6,7 @@
 chunk_id: lab4-ai-001
 file: lab4-ai.pdf
 pages: 1-3
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Lab

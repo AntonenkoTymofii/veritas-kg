@@ -1,0 +1,29 @@
+chunk_id: lab-2-003
+annotator: annotator2
+entities:
+- type: Topic
+  name: Налаштування статичного MPLS з маршрутизатора r1 на маршрутизатор r2
+- type: Topic
+  name: Відправка лейблів
+- type: Concept
+  name: Статична маршрутизація
+- type: Concept
+  name: Мітка MPLS (label)
+- type: Tool
+  name: MPLS
+- type: Tool
+  name: zebra
+- type: Tool
+  name: vtysh
+- type: Tool
+  name: staticd
+relations:
+- type: USES
+  from: Налаштування статичного MPLS з маршрутизатора r1 на маршрутизатор r2
+  to: MPLS
+- type: USES
+  from: Відправка лейблів
+  to: staticd
+- type: USES
+  from: Статична маршрутизація
+  to: staticd

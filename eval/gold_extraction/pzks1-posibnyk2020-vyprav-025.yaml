@@ -6,7 +6,7 @@
 chunk_id: pzks1-posibnyk2020-vyprav-025
 file: ПЗКС1_посібник2020-виправ.docx
 pages: 82-87
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Topic
@@ -22,11 +22,11 @@ entities:
 - type: Concept
   name: Резерв часу
 - type: Concept
+  name: Об'єднання гілок
+- type: Concept
   name: Ранній термін виконання
 - type: Concept
   name: Пізній термін виконання
-- type: Concept
-  name: Об'єднання гілок
 - type: Concept
   name: Евристичний алгоритм об'єднання гілок
 relations:

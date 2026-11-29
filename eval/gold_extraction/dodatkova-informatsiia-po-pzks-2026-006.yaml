@@ -6,7 +6,7 @@
 chunk_id: dodatkova-informatsiia-po-pzks-2026-006
 file: Додаткова інформація по ПЗКС-2026.docx
 pages: 18-23
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Topic
@@ -16,24 +16,27 @@ entities:
 - type: Concept
   name: Граф системи
 - type: Concept
-  name: Ієрархічний граф структури
-- type: Concept
   name: Конвеєрний порядок проходження
 - type: Concept
   name: Довільний порядок проходження
-- type: Concept
-  name: Конвеєр
-- type: Concept
-  name: Критерії оптимізації планування
 - type: Concept
   name: Діаграма Ганта
 - type: Concept
   name: Модифікована діаграма Ганта
 - type: Concept
+  name: Ієрархічний граф структури
+- type: Concept
+  name: Конвеєр
+- type: Concept
+  name: Критерії оптимізації планування
+- type: Concept
   name: Формування черги обчислювальних робіт
 - type: Concept
   name: Призначення обчислювальних робіт на процесори
 relations:
+- type: IS_A
+  from: Модифікована діаграма Ганта
+  to: Діаграма Ганта
 - type: INTRODUCES
   from: Критерії оцінки планування
   to: Критерії оптимізації планування
@@ -43,12 +46,3 @@ relations:
 - type: INTRODUCES
   from: Етапи планування
   to: Призначення обчислювальних робіт на процесори
-- type: RELATED_TO
-  from: Ієрархічний граф структури
-  to: Граф системи
-- type: RELATED_TO
-  from: Конвеєрний порядок проходження
-  to: Конвеєр
-- type: IS_A
-  from: Модифікована діаграма Ганта
-  to: Діаграма Ганта

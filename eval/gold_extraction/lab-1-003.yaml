@@ -6,44 +6,40 @@
 chunk_id: lab-1-003
 file: Lab_1.pdf
 pages: 11-18
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
-- type: Lab
-  name: 'Лабораторна робота 1: Знайомство з Mininet'
-- type: Topic
-  name: Перевірте підключення
 - type: Topic
   name: Автоматичне призначення IP-адрес
-- type: Topic
-  name: Збережіть і завантажте топологію Mininet
-- type: Topic
-  name: Налаштуйте маршрутизатор r1
-- type: Topic
-  name: Перевірка конфігурації кінцевих хостів
-- type: Topic
-  name: Налаштування інтерфейсу маршрутизатора
 - type: Tool
   name: Mininet
 - type: Tool
   name: MiniEdit
+- type: Tool
+  name: zebra
+- type: Topic
+  name: Збереження і завантаження топології Mininet
+- type: Topic
+  name: Налаштування маршрутизатора r1
+- type: Lab
+  name: 'Лабораторна робота 1: Знайомство з Mininet'
+- type: Topic
+  name: Перевірка конфігурації кінцевих хостів
+- type: Topic
+  name: Налаштування інтерфейсу маршрутизатора
 - type: Tool
   name: ifconfig
 - type: Tool
   name: ping
 - type: Tool
   name: route
-- type: Tool
-  name: zebra
-- type: Tool
-  name: TCP/IP
-- type: Concept
-  name: Маршрутизатор
-- type: Concept
-  name: Шлюз за замовчуванням
-- type: Concept
-  name: IP-адреса
 relations:
+- type: USES
+  from: Автоматичне призначення IP-адрес
+  to: Mininet
+- type: USES
+  from: Збереження і завантаження топології Mininet
+  to: MiniEdit
 - type: USES
   from: 'Лабораторна робота 1: Знайомство з Mininet'
   to: Mininet
@@ -67,28 +63,16 @@ relations:
   to: Автоматичне призначення IP-адрес
 - type: PRACTICES
   from: 'Лабораторна робота 1: Знайомство з Mininet'
-  to: Збережіть і завантажте топологію Mininet
+  to: Збереження і завантаження топології Mininet
 - type: PRACTICES
   from: 'Лабораторна робота 1: Знайомство з Mininet'
-  to: Налаштуйте маршрутизатор r1
-- type: PRACTICES
-  from: 'Лабораторна робота 1: Знайомство з Mininet'
-  to: Маршрутизатор
+  to: Налаштування маршрутизатора r1
 - type: PART_OF
   from: Перевірка конфігурації кінцевих хостів
-  to: Налаштуйте маршрутизатор r1
+  to: Налаштування маршрутизатора r1
 - type: PART_OF
   from: Налаштування інтерфейсу маршрутизатора
-  to: Налаштуйте маршрутизатор r1
-- type: USES
-  from: Перевірте підключення
-  to: ping
-- type: USES
-  from: Автоматичне призначення IP-адрес
-  to: Mininet
-- type: USES
-  from: Збережіть і завантажте топологію Mininet
-  to: MiniEdit
+  to: Налаштування маршрутизатора r1
 - type: USES
   from: Перевірка конфігурації кінцевих хостів
   to: ifconfig
@@ -98,6 +82,3 @@ relations:
 - type: USES
   from: Налаштування інтерфейсу маршрутизатора
   to: zebra
-- type: INTRODUCES
-  from: Перевірка конфігурації кінцевих хостів
-  to: Шлюз за замовчуванням

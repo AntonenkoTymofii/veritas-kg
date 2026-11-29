@@ -1,0 +1,21 @@
+chunk_id: dodatkova-informatsiia-po-pzks-2026-006
+annotator: annotator2
+entities:
+- type: Topic
+  name: Критерії оцінки планування
+- type: Topic
+  name: Етапи планування
+- type: Concept
+  name: Діаграма Ганта
+- type: Concept
+  name: Модифікована діаграма Ганта
+- type: Concept
+  name: Граф системи
+- type: Concept
+  name: Конвеєрний порядок проходження
+- type: Concept
+  name: Довільний порядок проходження
+relations:
+- type: IS_A
+  from: Модифікована діаграма Ганта
+  to: Діаграма Ганта

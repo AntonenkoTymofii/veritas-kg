@@ -1,0 +1,30 @@
+chunk_id: pzks1-posibnyk2020-vyprav-025
+annotator: annotator2
+entities:
+- type: Topic
+  name: Розбиття програми на асинхронні паралельні процеси
+- type: Topic
+  name: Розпаралелювання програм для КС, що керуються потоком даних (Dataflow)
+- type: Concept
+  name: Метод пірамід
+- type: Concept
+  name: Метод гамаків
+- type: Concept
+  name: Граф паралельної форми
+- type: Concept
+  name: Резерв часу
+- type: Concept
+  name: Об'єднання гілок
+relations:
+- type: INTRODUCES
+  from: Розбиття програми на асинхронні паралельні процеси
+  to: Метод пірамід
+- type: INTRODUCES
+  from: Розбиття програми на асинхронні паралельні процеси
+  to: Метод гамаків
+- type: INTRODUCES
+  from: Розбиття програми на асинхронні паралельні процеси
+  to: Резерв часу
+- type: INTRODUCES
+  from: Розбиття програми на асинхронні паралельні процеси
+  to: Об'єднання гілок

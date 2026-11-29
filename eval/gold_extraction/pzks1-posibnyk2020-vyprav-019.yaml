@@ -6,7 +6,7 @@
 chunk_id: pzks1-posibnyk2020-vyprav-019
 file: ПЗКС1_посібник2020-виправ.docx
 pages: 57-63
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
 - type: Topic
@@ -15,6 +15,16 @@ entities:
   name: Розпаралелювання лінійних програм
 - type: Concept
   name: Автоматичне розпаралелювання
+- type: Concept
+  name: Лінійна програма
+- type: Concept
+  name: Інформаційний граф
+- type: Concept
+  name: Граф паралельної форми
+- type: Concept
+  name: Інформаційна незалежність
+- type: Concept
+  name: Незалежність по пам'яті
 - type: Concept
   name: Розпаралелювання арифметичних виразів
 - type: Concept
@@ -31,16 +41,6 @@ entities:
   name: Дрібнозернистий паралелізм
 - type: Concept
   name: Природний паралелізм
-- type: Concept
-  name: Лінійна програма
-- type: Concept
-  name: Інформаційний граф
-- type: Concept
-  name: Граф паралельної форми
-- type: Concept
-  name: Інформаційна незалежність
-- type: Concept
-  name: Незалежність по пам'яті
 relations:
 - type: PART_OF
   from: Розпаралелювання лінійних програм
@@ -48,6 +48,21 @@ relations:
 - type: INTRODUCES
   from: Автоматичне розпаралелювання програм
   to: Автоматичне розпаралелювання
+- type: INTRODUCES
+  from: Розпаралелювання лінійних програм
+  to: Лінійна програма
+- type: INTRODUCES
+  from: Розпаралелювання лінійних програм
+  to: Інформаційний граф
+- type: INTRODUCES
+  from: Розпаралелювання лінійних програм
+  to: Граф паралельної форми
+- type: INTRODUCES
+  from: Розпаралелювання лінійних програм
+  to: Інформаційна незалежність
+- type: INTRODUCES
+  from: Розпаралелювання лінійних програм
+  to: Незалежність по пам'яті
 - type: INTRODUCES
   from: Автоматичне розпаралелювання програм
   to: Розпаралелювання арифметичних виразів
@@ -72,21 +87,6 @@ relations:
 - type: RELATED_TO
   from: Автоматичне розпаралелювання
   to: Природний паралелізм
-- type: INTRODUCES
-  from: Розпаралелювання лінійних програм
-  to: Лінійна програма
-- type: INTRODUCES
-  from: Розпаралелювання лінійних програм
-  to: Інформаційний граф
-- type: INTRODUCES
-  from: Розпаралелювання лінійних програм
-  to: Граф паралельної форми
-- type: INTRODUCES
-  from: Розпаралелювання лінійних програм
-  to: Інформаційна незалежність
-- type: INTRODUCES
-  from: Розпаралелювання лінійних програм
-  to: Незалежність по пам'яті
 - type: RELATED_TO
   from: Граф паралельної форми
   to: Інформаційний граф

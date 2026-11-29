@@ -6,11 +6,9 @@
 chunk_id: pzks1-posibnyk2020-vyprav-002
 file: ПЗКС1_посібник2020-виправ.docx
 pages: 5-10
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
-- type: Topic
-  name: Класифікація сучасних комп'ютерних систем
 - type: Concept
   name: Зв'язність
 - type: Concept
@@ -25,16 +23,16 @@ entities:
   name: Розподілена система (РС)
 - type: Concept
   name: Grid-система
-- type: Concept
-  name: Система, що керується потоком даних (Dataflow)
-- type: Concept
-  name: Система, що керується потоком команд
-- type: Concept
-  name: Дрібнозернистий паралелізм
 - type: Tool
   name: Gigabit Ethernet
 - type: Tool
   name: Infiniband
+- type: Topic
+  name: Класифікація сучасних комп'ютерних систем
+- type: Concept
+  name: Система, що керується потоком даних (Dataflow)
+- type: Concept
+  name: Дрібнозернистий паралелізм
 relations:
 - type: INTRODUCES
   from: Класифікація сучасних комп'ютерних систем
@@ -66,6 +64,6 @@ relations:
 - type: RELATED_TO
   from: Система, що керується потоком даних (Dataflow)
   to: Дрібнозернистий паралелізм
-- type: RELATED_TO
+- type: IS_A
   from: Система, що керується потоком даних (Dataflow)
-  to: Система, що керується потоком команд
+  to: Паралельна комп'ютерна система (ПКС)

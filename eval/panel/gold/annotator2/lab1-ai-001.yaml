@@ -1,0 +1,19 @@
+chunk_id: lab1-ai-001
+annotator: annotator2
+entities:
+- type: Lab
+  name: 'ПР 1: Лінійна регресія'
+- type: Concept
+  name: Штучний інтелект
+- type: Concept
+  name: Машинне навчання
+- type: Concept
+  name: Глибинне навчання
+- type: Concept
+  name: Лінійна регресія
+- type: Concept
+  name: Класичне програмування
+relations:
+- type: PRACTICES
+  from: 'ПР 1: Лінійна регресія'
+  to: Лінійна регресія

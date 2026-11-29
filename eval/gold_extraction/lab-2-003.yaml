@@ -6,11 +6,9 @@
 chunk_id: lab-2-003
 file: Lab_2.pdf
 pages: 9-15
-annotator: незалежний анотатор-модель (без доступу до витягування)
+annotator: 'панель: 2 анотатори + арбітр'
 done: true
 entities:
-- type: Lab
-  name: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
 - type: Topic
   name: Налаштування статичного MPLS з маршрутизатора r1 на маршрутизатор r2
 - type: Topic
@@ -23,8 +21,10 @@ entities:
   name: vtysh
 - type: Tool
   name: staticd
-- type: Tool
-  name: TCP/IP
+- type: Concept
+  name: Статична маршрутизація
+- type: Lab
+  name: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
 - type: Tool
   name: ifconfig
 - type: Tool
@@ -32,12 +32,16 @@ entities:
 - type: Concept
   name: Таблиця маршрутизації
 - type: Concept
-  name: Статична маршрутизація
-- type: Concept
   name: Статичний MPLS
 - type: Concept
-  name: Шлюз за замовчуванням
+  name: Мітка MPLS (label)
 relations:
+- type: USES
+  from: Налаштування статичного MPLS з маршрутизатора r1 на маршрутизатор r2
+  to: MPLS
+- type: USES
+  from: Відправка лейблів
+  to: staticd
 - type: USES
   from: 'Лабораторна робота 2: Ранні спроби SDN: MPLS'
   to: MPLS
@@ -69,12 +73,6 @@ relations:
   from: Відправка лейблів
   to: Налаштування статичного MPLS з маршрутизатора r1 на маршрутизатор r2
 - type: USES
-  from: Налаштування статичного MPLS з маршрутизатора r1 на маршрутизатор r2
-  to: MPLS
-- type: USES
-  from: Відправка лейблів
-  to: staticd
-- type: USES
   from: Відправка лейблів
   to: vtysh
 - type: INTRODUCES
@@ -86,3 +84,6 @@ relations:
 - type: USES
   from: Статичний MPLS
   to: MPLS
+- type: USES
+  from: Статична маршрутизація
+  to: staticd
