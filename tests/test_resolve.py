@@ -40,6 +40,18 @@ def test_embedding_threshold():
     assert find_candidates(names, {(0, 1): 0.5}, threshold=0.85) == []
 
 
+def test_embedding_ignores_siblings_and_hyponyms():
+    siblings = [n("Concept", "Статичне планування"), n("Concept", "Динамічне планування")]
+    hyponym = [n("Concept", "Планування"), n("Concept", "Задача планування")]
+    for pair in (siblings, hyponym):
+        assert find_candidates(pair, {(0, 1): 0.95}) == []
+
+
+def test_embedding_accepts_translation():
+    names = [n("Concept", "Лінійна регресія"), n("Concept", "Linear regression")]
+    assert find_candidates(names, {(0, 1): 0.9})[0]["evidence"][0]["reason"] == "embed"
+
+
 def test_human_decisions_are_kept(tmp_path):
     path = tmp_path / "aliases.yaml"
     path.write_text(yaml.safe_dump([
@@ -50,3 +62,14 @@ def test_human_decisions_are_kept(tmp_path):
              {"type": "Tool", "canonical": "NumPy", "aliases": ["numpy lib"], "status": "pending"}]
     merged = merge_with_existing(fresh, path)
     assert [(e["canonical"], e["status"]) for e in merged] == [("NumPy", "pending"), ("SDN", "rejected")]
+
+
+def test_manual_pending_survives_rerun(tmp_path):
+    path = tmp_path / "aliases.yaml"
+    path.write_text(yaml.safe_dump([
+        {"type": "Concept", "canonical": "Задача планування", "aliases": ["Задача розкладу"],
+         "status": "pending", "evidence": [{"reason": "manual"}]},
+        {"type": "Concept", "canonical": "Старе", "aliases": ["Авто"], "status": "pending",
+         "evidence": [{"reason": "embed"}]}], allow_unicode=True), encoding="utf-8")
+    merged = merge_with_existing([], path)
+    assert [e["canonical"] for e in merged] == ["Задача планування"]

@@ -1,0 +1,12 @@
+# Ручна розмітка фрагмента lab-1-001.
+# Текст: python -m kg.pipeline show lab-1-001
+# entities: - {type: Concept, name: "..."}   (типи з ontology.yaml)
+# relations: - {type: USES, from: "назва", to: "назва"}
+# Розмічайте САМОСТІЙНО, не дивлячись у data/extracted. Після завершення done: true.
+chunk_id: lab-1-001
+file: Lab_1.pdf
+pages: 1-6
+annotator: ''
+done: false
+entities: []
+relations: []

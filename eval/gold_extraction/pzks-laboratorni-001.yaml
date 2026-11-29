@@ -1,0 +1,12 @@
+# Ручна розмітка фрагмента pzks-laboratorni-001.
+# Текст: python -m kg.pipeline show pzks-laboratorni-001
+# entities: - {type: Concept, name: "..."}   (типи з ontology.yaml)
+# relations: - {type: USES, from: "назва", to: "назва"}
+# Розмічайте САМОСТІЙНО, не дивлячись у data/extracted. Після завершення done: true.
+chunk_id: pzks-laboratorni-001
+file: PZKS-лабораторні.docx
+pages: 1-6
+annotator: ''
+done: false
+entities: []
+relations: []

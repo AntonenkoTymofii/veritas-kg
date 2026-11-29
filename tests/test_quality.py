@@ -37,3 +37,4 @@ def test_health_queries_parsed():
     queries = quality.health_queries()
     assert len(queries) >= 5
     assert all(title and "RETURN" in body for title, body in queries)
+    assert not any(body.lstrip().startswith(("курси", ")")) for _, body in queries)  # «;» у коментарі

@@ -1,0 +1,12 @@
+# Ручна розмітка фрагмента pzks1-posibnyk2020-vyprav-012.
+# Текст: python -m kg.pipeline show pzks1-posibnyk2020-vyprav-012
+# entities: - {type: Concept, name: "..."}   (типи з ontology.yaml)
+# relations: - {type: USES, from: "назва", to: "назва"}
+# Розмічайте САМОСТІЙНО, не дивлячись у data/extracted. Після завершення done: true.
+chunk_id: pzks1-posibnyk2020-vyprav-012
+file: ПЗКС1_посібник2020-виправ.docx
+pages: 36-40
+annotator: ''
+done: false
+entities: []
+relations: []

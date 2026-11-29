@@ -1,0 +1,12 @@
+# Ручна розмітка фрагмента pzks1-lektsiia-1-2-slaidy-2026-004.
+# Текст: python -m kg.pipeline show pzks1-lektsiia-1-2-slaidy-2026-004
+# entities: - {type: Concept, name: "..."}   (типи з ontology.yaml)
+# relations: - {type: USES, from: "назва", to: "назва"}
+# Розмічайте САМОСТІЙНО, не дивлячись у data/extracted. Після завершення done: true.
+chunk_id: pzks1-lektsiia-1-2-slaidy-2026-004
+file: ПЗКС1-Лекція 1-2(слайди)2026.docx
+pages: 15-23
+annotator: ''
+done: false
+entities: []
+relations: []

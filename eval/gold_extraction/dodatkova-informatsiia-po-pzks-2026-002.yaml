@@ -1,0 +1,12 @@
+# Ручна розмітка фрагмента dodatkova-informatsiia-po-pzks-2026-002.
+# Текст: python -m kg.pipeline show dodatkova-informatsiia-po-pzks-2026-002
+# entities: - {type: Concept, name: "..."}   (типи з ontology.yaml)
+# relations: - {type: USES, from: "назва", to: "назва"}
+# Розмічайте САМОСТІЙНО, не дивлячись у data/extracted. Після завершення done: true.
+chunk_id: dodatkova-informatsiia-po-pzks-2026-002
+file: Додаткова інформація по ПЗКС-2026.docx
+pages: 4-7
+annotator: ''
+done: false
+entities: []
+relations: []

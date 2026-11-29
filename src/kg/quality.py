@@ -1,6 +1,7 @@
 """Контроль якості: статистика витягування, здоров'я графа, precision/recall за ручною розміткою."""
 import json
 import random
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -44,7 +45,7 @@ def extraction_stats() -> dict:
 def health_queries(path: Path = HEALTH_CYPHER) -> list[tuple[str, str]]:
     """Читає scripts/graph_health.cypher: блоки «// назва» + запит, розділені «;»."""
     queries = []
-    for block in path.read_text(encoding="utf-8").split(";"):
+    for block in re.split(r";\s*$", path.read_text(encoding="utf-8"), flags=re.M):
         lines = [ln for ln in block.strip().splitlines() if ln.strip()]
         if not lines:
             continue

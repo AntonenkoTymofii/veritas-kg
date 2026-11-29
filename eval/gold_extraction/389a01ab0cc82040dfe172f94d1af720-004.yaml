@@ -1,0 +1,12 @@
+# Ручна розмітка фрагмента 389a01ab0cc82040dfe172f94d1af720-004.
+# Текст: python -m kg.pipeline show 389a01ab0cc82040dfe172f94d1af720-004
+# entities: - {type: Concept, name: "..."}   (типи з ontology.yaml)
+# relations: - {type: USES, from: "назва", to: "назва"}
+# Розмічайте САМОСТІЙНО, не дивлячись у data/extracted. Після завершення done: true.
+chunk_id: 389a01ab0cc82040dfe172f94d1af720-004
+file: 389a01ab0cc82040dfe172f94d1af720.pdf
+pages: 16-21
+annotator: ''
+done: false
+entities: []
+relations: []

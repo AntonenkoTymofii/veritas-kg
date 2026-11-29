@@ -90,6 +90,32 @@ def rule_reason(a: Name, b: Name) -> str | None:
     return None
 
 
+def _stems(name: str) -> frozenset[str]:
+    """Грубі основи слів (перші 5 літер): «Нейронні мережі» і «Нейронна мережа» дають однакові."""
+    words = re.findall(r"[^\W\d_]+", strip_parens(name))
+    return frozenset(w[:5] for w in words if len(w) > 2)
+
+
+def _script(name: str) -> str:
+    """Алфавіт назви: cyr, lat або mixed."""
+    has_cyr = bool(re.search(r"[а-яіїєґ]", name.lower()))
+    has_lat = bool(re.search(r"[a-z]", name.lower()))
+    return "mixed" if has_cyr and has_lat else ("cyr" if has_cyr else "lat")
+
+
+def embed_plausible(a: Name, b: Name) -> bool:
+    """Чи може висока близькість ембедингів означати дублікат, а не «брата» чи вужче поняття.
+
+    Ембединги коротких назв однаково близькі для «Статичне/Динамічне планування»,
+    тому сигнал приймається лише для (1) різних форм тих самих слів або
+    (2) назв різними алфавітами (ймовірний переклад UA/EN).
+    """
+    if _stems(a.display) == _stems(b.display):
+        return True
+    scripts = {_script(a.display), _script(b.display)}
+    return scripts == {"cyr", "lat"}
+
+
 def embedding_similarity(names: list[Name]) -> dict[tuple[int, int], float]:
     """Косинусна близькість назв для всіх пар одного типу (ембединги нормовані)."""
     from kg.embed import embed
@@ -119,7 +145,7 @@ def find_candidates(names: list[Name], sims: dict[tuple[int, int], float] | None
             continue
         reason = rule_reason(names[i], names[j])
         score = sims.get((i, j), 0.0)
-        if not reason and score >= threshold:
+        if not reason and score >= threshold and embed_plausible(names[i], names[j]):
             reason = "embed"
         if reason:
             parent[find(i)] = find(j)
@@ -151,11 +177,17 @@ def _group_id(entry: dict) -> tuple:
 
 
 def merge_with_existing(proposals: list[dict], path: Path = ALIASES) -> list[dict]:
-    """Зберігає рішення людини: якщо група вже є з approved/rejected, лишаємо її як є."""
+    """Зберігає рішення людини: групи зі статусом approved/rejected і ручні пропозиції
+    (reason: manual) лишаються як є; автоматичні pending перераховуються наново."""
     if not path.exists():
         return proposals
+
+    def keep(entry: dict) -> bool:
+        manual = any(ev.get("reason") == "manual" for ev in entry.get("evidence") or [])
+        return entry.get("status") in ("approved", "rejected") or manual
+
     existing = yaml.safe_load(path.read_text(encoding="utf-8")) or []
-    decided = {_group_id(e): e for e in existing if e.get("status") in ("approved", "rejected")}
+    decided = {_group_id(e): e for e in existing if keep(e)}
     result = list(decided.values())
     for prop in proposals:
         if _group_id(prop) not in decided:
