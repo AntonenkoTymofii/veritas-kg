@@ -1,0 +1,200 @@
+f01:
+  V1: r1
+  V2: r2
+  V3: r3
+f02:
+  V1: r1
+  V2: r2
+  V3: r3
+f03:
+  V1: r2
+  V2: r1
+  V3: r3
+f04:
+  V1: r3
+  V2: r1
+  V3: r2
+f05:
+  V1: r2
+  V2: r1
+  V3: r3
+f06:
+  V1: r2
+  V2: r3
+  V3: r1
+f07:
+  V1: r1
+  V2: r3
+  V3: r2
+f08:
+  V1: r3
+  V2: r2
+  V3: r1
+f09:
+  V1: r2
+  V2: r1
+  V3: r3
+f10:
+  V1: r2
+  V2: r1
+  V3: r3
+f11:
+  V1: r2
+  V2: r3
+  V3: r1
+f12:
+  V1: r1
+  V2: r3
+  V3: r2
+f13:
+  V1: r3
+  V2: r2
+  V3: r1
+f14:
+  V1: r2
+  V2: r3
+  V3: r1
+f15:
+  V1: r3
+  V2: r2
+  V3: r1
+m01:
+  V1: r2
+  V2: r3
+  V3: r1
+m02:
+  V1: r2
+  V2: r3
+  V3: r1
+m03:
+  V1: r2
+  V2: r3
+  V3: r1
+m04:
+  V1: r2
+  V2: r3
+  V3: r1
+m05:
+  V1: r1
+  V2: r3
+  V3: r2
+m06:
+  V1: r2
+  V2: r3
+  V3: r1
+m07:
+  V1: r2
+  V2: r3
+  V3: r1
+m08:
+  V1: r1
+  V2: r3
+  V3: r2
+m09:
+  V1: r3
+  V2: r2
+  V3: r1
+m10:
+  V1: r3
+  V2: r1
+  V3: r2
+m11:
+  V1: r3
+  V2: r2
+  V3: r1
+m12:
+  V1: r3
+  V2: r2
+  V3: r1
+m13:
+  V1: r3
+  V2: r1
+  V3: r2
+m14:
+  V1: r1
+  V2: r2
+  V3: r3
+m15:
+  V1: r3
+  V2: r2
+  V3: r1
+u01:
+  V1: r1
+  V2: r3
+  V3: r2
+u02:
+  V1: r1
+  V2: r3
+  V3: r2
+u03:
+  V1: r3
+  V2: r2
+  V3: r1
+u04:
+  V1: r3
+  V2: r1
+  V3: r2
+u05:
+  V1: r3
+  V2: r2
+  V3: r1
+u06:
+  V1: r3
+  V2: r2
+  V3: r1
+u07:
+  V1: r3
+  V2: r1
+  V3: r2
+u08:
+  V1: r1
+  V2: r2
+  V3: r3
+u09:
+  V1: r1
+  V2: r3
+  V3: r2
+u10:
+  V1: r2
+  V2: r1
+  V3: r3
+n01:
+  V1: r3
+  V2: r1
+  V3: r2
+n02:
+  V1: r2
+  V2: r1
+  V3: r3
+n03:
+  V1: r2
+  V2: r1
+  V3: r3
+n04:
+  V1: r2
+  V2: r3
+  V3: r1
+n05:
+  V1: r1
+  V2: r3
+  V3: r2
+n06:
+  V1: r1
+  V2: r2
+  V3: r3
+n07:
+  V1: r1
+  V2: r2
+  V3: r3
+n08:
+  V1: r3
+  V2: r1
+  V3: r2
+n09:
+  V1: r1
+  V2: r2
+  V3: r3
+n10:
+  V1: r3
+  V2: r1
+  V3: r2
