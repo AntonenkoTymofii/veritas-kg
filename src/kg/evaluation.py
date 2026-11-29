@@ -478,6 +478,10 @@ def report(day=None) -> str:
     day = day or date.today().isoformat()
     text = render_report(metrics, error_examples(questions, answers, judged), day, len(questions))
     _save(run_dir(day) / "metrics.json", metrics)
+    if REPORT.exists():   # ручний розділ «## Аналіз» переживає перегенерацію таблиць
+        old = REPORT.read_text(encoding="utf-8")
+        if "\n## Аналіз" in old:
+            text += "\n\n## Аналіз" + old.split("\n## Аналіз", 1)[1].rstrip("\n")
     REPORT.write_text(text + "\n", encoding="utf-8")
     if not MANUAL.exists():   # не перезаписувати, якщо людина вже почала перевірку
         MANUAL.write_text(manual_sample(questions, answers, judged) + "\n", encoding="utf-8")
