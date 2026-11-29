@@ -1,0 +1,109 @@
+# Veritas KG — онтологія (схема графа). ЧЕРНЕТКА для КТ1.
+# Єдине джерело правди про типи вузлів і зв'язків: з цього файлу генеруються
+# pydantic-моделі (validate), інструкції для екстрактора і обмеження в Neo4j.
+#
+# Принципи:
+#  * 6 типів вузлів, 10 типів зв'язків — достатньо для трьох курсів корпусу
+#    (ПЗКС, Системи ШІ, ПКВМ) і не настільки широко, щоб граф став хаотичним.
+#  * Кожна сутність і кожен зв'язок, витягнуті з тексту, мають evidence —
+#    дослівну цитату (≤ 25 слів) з фрагмента — і chunk_id. У Neo4j це
+#    перетворюється на ребро MENTIONED_IN {evidence} до вузла Chunk.
+#  * key — властивість, за якою вузол унікальний (MERGE і обмеження унікальності).
+#    Для злиття використовується нормалізоване ім'я (регістр, латинська i -> і).
+
+version: 0.1
+
+nodes:
+  Course:
+    key: name
+    props: [name, short_name]
+    description: "Навчальна дисципліна. Відомі: ПЗКС, Системи штучного інтелекту, Програмування комп'ютерних та віртуальних мереж (ПКВМ)."
+    extract_when: "Текст прямо називає дисципліну (титульна сторінка, РСО, опис курсу)."
+
+  Topic:
+    key: name
+    props: [name]
+    description: "Тема лекції, розділ або підрозділ посібника (напр. «Мовні засоби опису синхронних паралельних процесів», «Вступ до SDN»)."
+    extract_when: "Заголовок розділу/лекції або явне «у цьому розділі розглядається …». Не кожен абзац — тема."
+
+  Concept:
+    key: name
+    props: [name, name_en, definition]
+    description: "Термін або поняття предметної області (лінійна регресія, площина керування, SIMD, автоматичне розпаралелювання)."
+    extract_when: "Термін визначається, пояснюється або суттєво використовується. definition — лише якщо текст дає визначення; name_en — лише якщо англійський відповідник наведений у тексті."
+
+  Lab:
+    key: name
+    props: [name, number, goal]
+    description: "Лабораторна або практична робота (ПР 1: Лінійна регресія; Лабораторна робота 3: Вступ до SDN)."
+    extract_when: "Фрагмент з умови роботи. name — як у документі; number — номер роботи; goal — мета, якщо сформульована."
+
+  Tool:
+    key: name
+    props: [name, kind]
+    description: "Конкретна програма, бібліотека, мова програмування, протокол, платформа (Mininet, ONOS, OpenFlow, NumPy, Parallaxis, Docker)."
+    kind_values: [program, library, language, protocol, platform]
+    extract_when: "Власна назва інструменту. Загальні поняття («контролер», «компілятор») — це Concept, не Tool."
+
+  Chunk:
+    key: chunk_id
+    props: [chunk_id, file, page, text]
+    description: "Фрагмент-джерело. Створюється ingest-ом, НЕ витягується моделлю."
+    extract_when: never
+
+relations:
+  CONTAINS:
+    from: Course
+    to: Topic
+    description: "Тема входить до дисципліни."
+  HAS_LAB:
+    from: Course
+    to: Lab
+    description: "Лабораторна/практична робота належить дисципліні."
+  PART_OF:
+    from: Topic
+    to: Topic
+    description: "Підтема є частиною ширшої теми (підрозділ 2.3.4 -> розділ 2)."
+  INTRODUCES:
+    from: Topic
+    to: Concept
+    description: "Тема вводить або пояснює поняття."
+  IS_A:
+    from: Concept
+    to: Concept
+    description: "A є різновидом B (лінійна регресія IS_A алгоритм машинного навчання)."
+  DEPENDS_ON:
+    from: Concept
+    to: Concept
+    description: "Щоб зрозуміти A, треба знати B. Лише якщо текст на це вказує (напр. «основа для», «спирається на»)."
+  RELATED_TO:
+    from: Concept
+    to: Concept
+    description: "Явно пов'язані терміни (напр. колонка «Пов'язані терміни» у словнику ШІ). Слабший за DEPENDS_ON та IS_A — використовувати, коли сильніший тип не підходить."
+  PRACTICES:
+    from: Lab
+    to: [Topic, Concept]
+    description: "Лабораторна відпрацьовує тему або поняття (потрібна для питань «які лабораторні вимагають знання X»)."
+  USES:
+    from: [Lab, Concept, Topic]
+    to: Tool
+    description: "Робота/поняття/тема використовує інструмент (Lab 1 USES Mininet; SDN USES OpenFlow)."
+  MENTIONED_IN:
+    from: "*"
+    to: Chunk
+    props: [evidence]
+    description: "Сутність згадана у фрагменті; evidence — дослівна цитата. Створюється load-ом з поля evidence кожної сутності."
+
+# Формат файлу data/extracted/<chunk_id>.json (з нього буде згенерована pydantic-схема):
+extraction_format:
+  chunk_id: "<id фрагмента>"
+  entities:
+    - {type: Concept, name: "...", props: {definition: "..."}, evidence: "дослівна цитата ≤25 слів"}
+  relations:
+    - {type: USES, from: {type: Lab, name: "..."}, to: {type: Tool, name: "..."}, evidence: "дослівна цитата ≤25 слів"}
+
+rules:
+  evidence_max_words: 25
+  evidence_must_be_verbatim: true      # перевіряється автоматично (детектор галюцинацій)
+  relation_endpoints_must_be_in_entities: true
+  ignore: ["організаційні дані: дедлайни, посилання на здачу, бали, контакти викладачів, правила поведінки"]
