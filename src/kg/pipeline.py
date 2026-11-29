@@ -82,8 +82,7 @@ def cmd_stats(args) -> None:
     from kg.db import get_driver
     with get_driver() as driver:
         for title, rows in quality.graph_health(driver):
-            print(f"
-## {title}")
+            print(f"\n## {title}")
             for row in rows:
                 print("  ", row)
 
