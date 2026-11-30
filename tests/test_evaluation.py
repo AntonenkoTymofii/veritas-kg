@@ -160,3 +160,11 @@ def test_hard_questions_are_separate():
     assert ev.paired_difference(questions, judged, "C", "D", ev.is_hard)["diff"] == -1.0
     text = "\n".join(ev.render_hard(ev.compute_metrics(questions, {}, judged, select=ev.is_hard)))
     assert "— ланцюжки 3–4 кроки (1)" in text
+
+
+def test_judged_path_uses_answer_folder(tmp_path):
+    from pathlib import Path
+    ans_path = tmp_path / "answers" / "B0" / "f01.json"
+    assert ev.judged_path(tmp_path, ans_path) == tmp_path / "judged" / "B0" / "f01.json"
+    a = {"config": "B", "id": "f01", "text": "x"}
+    assert ev.answer_tag(a) == ev.answer_tag(dict(a)) != ev.answer_tag({**a, "text": "y"})

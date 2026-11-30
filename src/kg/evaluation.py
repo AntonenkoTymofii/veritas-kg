@@ -395,13 +395,24 @@ def _judge_one(q: dict, ans: dict, model: str) -> dict:
     return {"raw": raw["text"], "verdict": parse_json(raw["text"])}
 
 
+def answer_tag(ans: dict) -> str:
+    """Хеш відповіді: ключ кешу вердиктів суддів (замість назви конфігурації в іменах файлів)."""
+    import hashlib
+    return hashlib.sha1(f"{ans['config']}|{ans['id']}|{ans['text']}".encode()).hexdigest()[:10]
+
+
+def judged_path(out: Path, answer_path: Path) -> Path:
+    """Куди писати оцінку: конфігурація — це папка відповіді, а не поле config у файлі
+    (після перейменування B → B0 поле лишилося старим, і оцінки B0 перезаписали B)."""
+    return out / "judged" / answer_path.parent.name / answer_path.name
+
+
 def judge_all(day=None, workers: int = 4, seed: int = 7) -> None:
     """Панель сліпих суддів (різні моделі) + перевірка цитат.
 
     Суддя бачить лише питання, еталон і відповідь без ознак конфігурації; завдання перемішано.
     Сирі відповіді кожного судді — eval/panel/judges/<qid>/<answer_hash>-<jN>.json
     (хеш замість назви конфігурації, відповідність — у eval/runs)."""
-    import hashlib
     models = judge_models()
     out = run_dir(day)
     questions = {q["id"]: q for q in load_questions()}
@@ -413,8 +424,8 @@ def judge_all(day=None, workers: int = 4, seed: int = 7) -> None:
         ans = _load(path)
         if ans.get("error") or ans["id"] not in questions:
             continue
-        target = out / "judged" / ans["config"] / path.name
-        if target.exists() and len(_load(target).get("judges", [])) == len(models):
+        target = judged_path(out, path)
+        if target.exists() and len(_load(target).get("judges", [])) == len(models)                 and _load(target).get("answer") == answer_tag(ans):
             continue
         jobs.append((ans, target))
     random.Random(seed).shuffle(jobs)
@@ -422,7 +433,7 @@ def judge_all(day=None, workers: int = 4, seed: int = 7) -> None:
     def work(job):
         ans, target = job
         q = questions[ans["id"]]
-        tag = hashlib.sha1(f"{ans['config']}|{ans['id']}|{ans['text']}".encode()).hexdigest()[:10]
+        tag = answer_tag(ans)
         verdicts = []
         for n, model in enumerate(models, 1):
             raw_path = PANEL / "judges" / ans["id"] / f"{tag}-j{n}.json"
@@ -432,7 +443,7 @@ def judge_all(day=None, workers: int = 4, seed: int = 7) -> None:
             one = _judge_one(q, ans, model)
             _save(raw_path, {"question": q["id"], "answer": tag, "judge": f"j{n}", **one})
             verdicts.append(one["verdict"])
-        result = {"id": ans["id"], "config": ans["config"], "answer": tag,
+        result = {"id": ans["id"], "config": target.parent.name, "answer": tag,
                   "judges": verdicts, "judge": majority(verdicts)}
         claims = claims_with_citations(ans["text"], known)
         if claims:
