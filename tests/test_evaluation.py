@@ -139,3 +139,24 @@ def test_apply_reference_panel(tmp_path):
     assert qs["u01"]["type"] == "factual" and qs["u01"]["type_original"] == "unanswerable"
     assert qs["m01"]["panel"] == "disputed" and qs["m01"]["checked"] is False
     assert stats["type_changed"] == ["u01", "m01"] and qpath.read_text(encoding="utf-8").startswith("# шапка")
+
+
+def test_significance_wording():
+    assert ev.significance("C − D", {"ci": (0.0, 0.09)}).startswith("статистично незначуща")
+    assert ev.significance("C − D", {"ci": (-0.03, 0.06)}).startswith("статистично незначуща")
+    assert ev.significance("C − B", {"ci": (0.26, 0.53)}) == "статистично значуща перевага C"
+    assert ev.significance("B − A", {"ci": (-0.4, -0.1)}) == "статистично значуща перевага A"
+    assert ev.significance("C − D", None) == "—"
+
+
+def test_hard_questions_are_separate():
+    questions = [{"id": "f01", "type": "factual"},
+                 {"id": "h01", "type": "multihop", "hard": True, "category": "chain"}]
+    judged = {("C", "f01"): {"judge": {"correct": 1}}, ("C", "h01"): {"judge": {"correct": 0}},
+              ("D", "f01"): {"judge": {"correct": 1}}, ("D", "h01"): {"judge": {"correct": 1}}}
+    assert ev.compute_metrics(questions, {}, judged)["C"]["accuracy"] == 1.0
+    hard = ev.compute_metrics(questions, {}, judged, select=ev.is_hard)["C"]
+    assert hard["accuracy"] == 0.0 and hard["by_type"]["chain"] == 0.0
+    assert ev.paired_difference(questions, judged, "C", "D", ev.is_hard)["diff"] == -1.0
+    text = "\n".join(ev.render_hard(ev.compute_metrics(questions, {}, judged, select=ev.is_hard)))
+    assert "— ланцюжки 3–4 кроки (1)" in text

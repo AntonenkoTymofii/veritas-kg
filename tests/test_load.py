@@ -68,3 +68,20 @@ def test_relation_keeps_evidence_and_chunk(session):
 def test_approved_alias_merges_names():
     aliases = {("Tool", "omega"): "Омега-Тест"}
     assert canonical("Tool", "Omega", aliases) == canonical("Tool", "Омега-Тест", {})
+
+
+def test_alias_chains_resolve_to_final_name(tmp_path):
+    from kg.load import load_aliases
+    import yaml
+    path = tmp_path / "aliases.yaml"
+    path.write_text(yaml.safe_dump([
+        {"type": "Concept", "canonical": "Система (СНКС, VLIW)", "aliases": ["СНКС"], "status": "approved"},
+        {"type": "Concept", "canonical": "СНКС", "aliases": ["СНКС (VLIW)"], "status": "approved"},
+        {"type": "Concept", "canonical": "X", "aliases": ["Y"], "status": "approved"},
+        {"type": "Concept", "canonical": "Y", "aliases": ["X"], "status": "approved"},   # цикл
+        {"type": "Concept", "canonical": "Q", "aliases": ["R"], "status": "pending"}],
+        allow_unicode=True), encoding="utf-8")
+    aliases = load_aliases(path)
+    assert canonical("Concept", "СНКС (VLIW)", aliases)[1] == "Система (СНКС, VLIW)"
+    assert canonical("Concept", "R", aliases)[1] == "R"
+    assert canonical("Concept", "X", aliases)[1] in {"X", "Y"}   # цикл не зависає

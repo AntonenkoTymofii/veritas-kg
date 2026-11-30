@@ -482,9 +482,20 @@ def active_questions(questions: list[dict]) -> list[dict]:
     return [q for q in questions if q.get("panel") != "disputed"]
 
 
-def compute_metrics(questions: list[dict], answers: dict, judged: dict) -> dict:
-    """answers/judged: {(config, qid): dict}. Повертає метрики за конфігураціями (з 95% CI)."""
-    qs = {q["id"]: q for q in active_questions(questions)}
+def is_base(q: dict) -> bool:
+    """Основний набір (50 питань); складні питання (hard: true) рахуються окремо."""
+    return not q.get("hard")
+
+
+def is_hard(q: dict) -> bool:
+    return bool(q.get("hard"))
+
+
+def compute_metrics(questions: list[dict], answers: dict, judged: dict, select=is_base) -> dict:
+    """answers/judged: {(config, qid): dict}. Повертає метрики за конфігураціями (з 95% CI).
+
+    select — які питання враховувати (за замовчуванням основний набір без складних)."""
+    qs = {q["id"]: q for q in active_questions(questions) if select(q)}
     metrics = {}
     for cfg in CONFIGS:
         keys = sorted(k for k in judged if k[0] == cfg and k[1] in qs)
@@ -500,6 +511,8 @@ def compute_metrics(questions: list[dict], answers: dict, judged: dict) -> dict:
         groups["interdisciplinary"] = [score(j) for q, j, _, _ in rows if q.get("interdisciplinary")]
         groups["paraphrased"] = [score(j) for q, j, _, _ in rows if q.get("paraphrased")]
         groups["new"] = [score(j) for q, j, _, _ in rows if q.get("author")]   # 10 питань незалежного автора
+        for cat in ("aggregation", "chain", "dependency"):                     # категорії складних питань
+            groups[cat] = [score(j) for q, j, _, _ in rows if q.get("category") == cat]
         halluc = [float(bool(j.get("hallucinated")) and not j.get("abstained")) for j in unanswerable]
         false_abstain = [float(bool(j.get("abstained"))) for j in answerable]
         cites = [c for *_, c in rows if c]
@@ -535,15 +548,26 @@ def compute_metrics(questions: list[dict], answers: dict, judged: dict) -> dict:
     return metrics
 
 
-def paired_difference(questions, judged, a: str, b: str) -> dict | None:
+def paired_difference(questions, judged, a: str, b: str, select=is_base) -> dict | None:
     """Різниця точності a − b на спільних питаннях з відповіддю, з 95% CI (парний бутстреп)."""
-    ids = [q["id"] for q in active_questions(questions) if q["type"] != "unanswerable"
+    ids = [q["id"] for q in active_questions(questions) if q["type"] != "unanswerable" and select(q)
            and (a, q["id"]) in judged and (b, q["id"]) in judged]
     if not ids:
         return None
     diffs = [float(judged[(a, i)]["judge"]["correct"]) - float(judged[(b, i)]["judge"]["correct"])
              for i in ids]
     return {"n": len(ids), "diff": _mean(diffs), "ci": bootstrap_ci(diffs)}
+
+
+def significance(name: str, pair: dict | None) -> str:
+    """Висновок за довірчим інтервалом: якщо 95% CI різниці містить 0 — різниця незначуща."""
+    if not pair or not pair.get("ci"):
+        return "—"
+    lo, hi = pair["ci"]
+    if lo <= 0 <= hi:
+        return "статистично незначуща різниця (95% CI містить 0)"
+    better = name.split(" − ")[0] if lo > 0 else name.split(" − ")[1]
+    return f"статистично значуща перевага {better}"
 
 
 def judge_agreement(questions, judged) -> dict:
@@ -584,7 +608,7 @@ def coverage_and_b_audit(questions, answers, judged, chunks: dict[str, dict],
             with_entities.add(path.stem)
     rows = []
     for q in active_questions(questions):
-        if q["type"] == "unanswerable":
+        if q["type"] == "unanswerable" or not is_base(q) or (cfg, q["id"]) not in answers:
             continue
         src = source_chunks(q, chunks)
         b = answers.get((cfg, q["id"]), {})
@@ -652,9 +676,36 @@ def _ci(m: dict, key: str, value_key: str | None = None) -> str:
     return _pct(value) + (f" [{_pct(ci[0])}–{_pct(ci[1])}]" if ci else "")
 
 
+def render_hard(hard: dict) -> list[str]:
+    """Окремий розділ для складних питань: точність за категоріями і вартість відповіді."""
+    cfgs = [c for c in CONFIGS if c in hard]
+    m0 = hard[cfgs[0]]
+    nt = m0["n_by_type"]
+    num = lambda x, f="{:,.0f}": "—" if x is None else f.format(x)
+
+    def row(name, fn):
+        return f"| {name} | " + " | ".join(fn(hard[c]) for c in cfgs) + " |"
+
+    return ["## Складні питання", "",
+            f"{m0['n']} питань від окремого незалежного автора (без доступу до графа): агрегація/переліки, "
+            "ланцюжки з 3–4 кроків через різні документи, залежності між поняттями. Еталони — та сама панель "
+            "з арбітром, судді — та сама панель. Ці питання не входять у головну таблицю.", "",
+            "| Метрика | " + " | ".join(CONFIG_NAMES[c] for c in cfgs) + " |", "|---|" + "---|" * len(cfgs),
+            row(f"Точність, усі складні ({m0['n_answerable']})", lambda m: _ci(m, "accuracy")),
+            row(f"— агрегація / переліки ({nt['aggregation']})", lambda m: _ci(m, "aggregation", "type")),
+            row(f"— ланцюжки 3–4 кроки ({nt['chain']})", lambda m: _ci(m, "chain", "type")),
+            row(f"— залежності між поняттями ({nt['dependency']})", lambda m: _ci(m, "dependency", "type")),
+            row("Хибні відмови", lambda m: _ci(m, "false_abstain")),
+            row("Правильність цитат", lambda m: _pct(m["citations"])),
+            row("Токени на відповідь, медіана (усі, з кешем)", lambda m: num(m["tokens_median"])),
+            row("Вихідні токени на відповідь, медіана", lambda m: num(m["output_tokens_median"])),
+            row("Затримка, медіана, с", lambda m: num(m["latency_median"], "{:.0f}")),
+            ""]
+
+
 def render_report(metrics: dict, examples: dict, day: str, questions: list[dict],
                   agreement: dict | None = None, coverage: dict | None = None,
-                  pairs: dict | None = None) -> str:
+                  pairs: dict | None = None, hard: dict | None = None) -> str:
     cfgs = [c for c in CONFIGS if c in metrics]
     head = "| Метрика | " + " | ".join(CONFIG_NAMES[c] for c in cfgs) + " |\n|---|" + "---|" * len(cfgs)
     any_m = metrics[cfgs[0]]
@@ -671,7 +722,7 @@ def render_report(metrics: dict, examples: dict, day: str, questions: list[dict]
         f"{len(active_questions(questions))} (без {status['disputed']} disputed). "
         f"Конфігурації {', '.join(cfgs)}. Сирі відповіді систем — `eval/runs/<дата>/` (не в репозиторії), "
         "сирі відповіді панелі — `eval/panel/`.", "",
-        "## Головна таблиця", "",
+        "## Головна таблиця (основний набір)", "",
         "У квадратних дужках — 95% довірчий інтервал (бутстреп по питаннях, 2000 вибірок).", "", head,
         row(f"Точність на питаннях з відповіддю ({any_m['n_answerable']})", lambda m: _ci(m, "accuracy")),
         row(f"— фактичні ({nt['factual']})", lambda m: _ci(m, "factual", "type")),
@@ -695,13 +746,17 @@ def render_report(metrics: dict, examples: dict, day: str, questions: list[dict]
         "B, C, D: окремий виклик перевіряє кожне твердження з [chunk_id] проти тексту цитованих фрагментів.",
         "",
     ]
+    if hard:
+        lines += render_hard(hard)
     if pairs:
         lines += ["## Парні порівняння (точність на питаннях з відповіддю)", "",
-                  "| Порівняння | n | Різниця | 95% CI |", "|---|---|---|---|"]
-        for name, p in pairs.items():
+                  "Висновок формулюється за 95% довірчим інтервалом різниці: якщо інтервал містить 0, "
+                  "різниця статистично незначуща.", "",
+                  "| Порівняння | Набір | n | Різниця | 95% CI | Висновок |", "|---|---|---|---|---|---|"]
+        for (name, subset), p in pairs.items():
             if p:
-                lines.append(f"| {name} | {p['n']} | {100 * p['diff']:+.0f} п.п. | "
-                             f"[{100 * p['ci'][0]:+.0f}; {100 * p['ci'][1]:+.0f}] |")
+                lines.append(f"| {name} | {subset} | {p['n']} | {100 * p['diff']:+.0f} п.п. | "
+                             f"[{100 * p['ci'][0]:+.0f}; {100 * p['ci'][1]:+.0f}] | {significance(name, p)} |")
         lines += ["", "C − D ізолює внесок графа: обидві конфігурації мають той самий агентний цикл з "
                   "verifier і адвокатом диявола, різниця лише в інструментах пошуку.", ""]
     if agreement:
@@ -739,15 +794,21 @@ def report(day=None) -> str:
     questions, answers, judged = _collect(day)
     metrics = compute_metrics(questions, answers, judged)
     day = day or date.today().isoformat()
-    pairs = {f"{a} − {b}": paired_difference(questions, judged, a, b)
-             for a, b in (("C", "D"), ("C", "B"), ("D", "B"), ("B", "B0"), ("B", "A"))}
+    hard = compute_metrics(questions, answers, judged, select=is_hard)
+    subsets = {"основний": is_base, "складні": is_hard, "усі": lambda q: True}
+    pairs = {}
+    for a, b in (("C", "D"), ("C", "B"), ("D", "B"), ("B", "B0"), ("B", "A")):
+        for subset, select in subsets.items():
+            if subset == "основний" or {a, b} <= {"B", "C", "D"}:   # складні питання — лише B, C, D
+                pairs[(f"{a} − {b}", subset)] = paired_difference(questions, judged, a, b, select)
     agreement = judge_agreement(questions, judged)
     chunks = chunk_index()
     coverage = {c: coverage_and_b_audit(questions, answers, judged, chunks, cfg=c) for c in ("B0", "B")
                 if any(k[0] == c for k in answers)}
     text = render_report(metrics, error_examples(questions, answers, judged), day, questions,
-                         agreement, coverage, pairs)
-    _save(run_dir(day) / "metrics.json", {"metrics": metrics, "pairs": pairs,
+                         agreement, coverage, pairs, hard)
+    _save(run_dir(day) / "metrics.json", {"metrics": metrics, "hard": hard,
+                                          "pairs": {f"{n} | {s}": p for (n, s), p in pairs.items()},
                                           "agreement": agreement, "coverage": coverage})
     if REPORT.exists():   # ручні розділи від «## Методологія» переживають перегенерацію таблиць
         old = REPORT.read_text(encoding="utf-8")

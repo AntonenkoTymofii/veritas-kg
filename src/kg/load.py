@@ -50,7 +50,19 @@ def load_aliases(path: Path = ALIASES) -> dict[tuple[str, str], str]:
             continue
         for alias in item.get("aliases", []):
             mapping[(item["type"], normalize(alias))] = item["canonical"]
-    return mapping
+    return {key: _final_name(key[0], name, mapping) for key, name in mapping.items()}
+
+
+def _final_name(type_: str, name: str, mapping: dict) -> str:
+    """Іде ланцюжком синонімів до кінця: A → B, B → C дає A → C (цикл зупиняється)."""
+    seen = set()
+    while (type_, normalize(name)) in mapping and normalize(name) not in seen:
+        seen.add(normalize(name))
+        nxt = mapping[(type_, normalize(name))]
+        if normalize(nxt) == normalize(name):
+            break
+        name = nxt
+    return name
 
 
 def canonical(type_: str, name: str, aliases: dict) -> tuple[str, str]:
