@@ -1,0 +1,12 @@
+{
+  "question": "h03",
+  "answer": "868ed45bc8",
+  "judge": "j3",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь охоплює всі топології з еталону (включно з Butterfly, Fat tree, тором), правильно вказує Frontier (Slingshot-11, Dragonfly), Fugaku (Tofu 6D тор), C90 (Butterfly), Summit, Sierra і Tianhe-2 (Fat tree), а названі мережі для інших систем узгоджуються з еталоном; твердження про діаметр 3 в еталоні не згадано, але воно йому не суперечить.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь охоплює всі топології з еталону (включно з Butterfly, Fat tree, тором), правильно вказує Frontier (Slingshot-11, Dragonfly), Fugaku (Tofu 6D тор), C90 (Butterfly), Summit, Sierra і Tianhe-2 (Fat tree), а названі мережі для інших систем узгоджуються з еталоном; твердження про діаметр 3 в еталоні не згадано, але воно йому не суперечить."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "question": "h07",
+  "answer": "7a3153f2e5",
+  "judge": "j3",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь охоплює всі чотири частини еталона (мета Mininet для OpenFlow/SDN, MPLS як крок до SDN, ONOS через OpenFlow, VNI 100 для h1–h3 і 200 для h2–h4 у таблицях s1 і s2), а додаткові деталі не суперечать еталону.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь охоплює всі чотири частини еталона (мета Mininet для OpenFlow/SDN, MPLS як крок до SDN, ONOS через OpenFlow, VNI 100 для h1–h3 і 200 для h2–h4 у таблицях s1 і s2), а додаткові деталі не суперечать еталону."
+  }
+}

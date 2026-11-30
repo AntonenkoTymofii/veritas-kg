@@ -1,0 +1,12 @@
+{
+  "question": "h07",
+  "answer": "b9ff071513",
+  "judge": "j3",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь передає всі чотири ключові пункти еталона (Mininet для OpenFlow/SDN, MPLS як «невеликий крок», ONOS через OpenFlow, VXLAN з VNI 100/200 у таблицях s1 і s2), а додаткові деталі (flows1.txt/flows2.txt, OF_10, опис лаб. 1) не суперечать еталону.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь передає всі чотири ключові пункти еталона (Mininet для OpenFlow/SDN, MPLS як «невеликий крок», ONOS через OpenFlow, VXLAN з VNI 100/200 у таблицях s1 і s2), а додаткові деталі (flows1.txt/flows2.txt, OF_10, опис лаб. 1) не суперечать еталону."
+  }
+}

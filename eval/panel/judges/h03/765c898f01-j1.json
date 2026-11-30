@@ -1,0 +1,12 @@
+{
+  "question": "h03",
+  "answer": "765c898f01",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь охоплює всі топології з еталона (класифікаційні, тори 2D/3D, Butterfly, Fat tree) і правильно зіставляє Frontier з Dragonfly/Slingshot-11, Fugaku з Tofu 6D, Cray C90 з Butterfly, а Summit/Sierra/Tianhe-2 з Fat tree; додаткові деталі (діаметр 3, перелік мереж TOP500) еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь охоплює всі топології з еталона (класифікаційні, тори 2D/3D, Butterfly, Fat tree) і правильно зіставляє Frontier з Dragonfly/Slingshot-11, Fugaku з Tofu 6D, Cray C90 з Butterfly, а Summit/Sierra/Tianhe-2 з Fat tree; додаткові деталі (діаметр 3, перелік мереж TOP500) еталону не суперечать."
+  }
+}

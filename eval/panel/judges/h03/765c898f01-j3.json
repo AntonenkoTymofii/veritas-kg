@@ -1,0 +1,12 @@
+{
+  "question": "h03",
+  "answer": "765c898f01",
+  "judge": "j3",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь охоплює всі топології з еталону (вісім з класифікації плюс тор 2D/3D, Butterfly і Fat tree), правильно співвідносить Butterfly з Cray C90, Fat tree з Summit, Sierra і Tianhe-2, Slingshot-11 із Dragonfly для Frontier та Tofu 6D тор для Fugaku, а для інших систем називає лише мережі; додані деталі (діаметр 3, перелік систем TOP500) в еталоні не згадуються, але їм не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь охоплює всі топології з еталону (вісім з класифікації плюс тор 2D/3D, Butterfly і Fat tree), правильно співвідносить Butterfly з Cray C90, Fat tree з Summit, Sierra і Tianhe-2, Slingshot-11 із Dragonfly для Frontier та Tofu 6D тор для Fugaku, а для інших систем називає лише мережі; додані деталі (діаметр 3, перелік систем TOP500) в еталоні не згадуються, але їм не суперечать."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "question": "h01",
+  "answer": "1b3fb9d587",
+  "judge": "j3",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь правильно охоплює лабораторні 1 і 3 (MiniEdit, zebra, ONOS, OpenFlow, Open vSwitch) і чесно зазначає відсутність даних про лаб. 2 і 4, але пропускає багато елементів еталона: Containernet, vtysh, tcpdump/Wireshark, staticd, FRR/ospfd, ovs-ofctl, Docker-контейнери d1/d2 та VXLAN, а також не подає повного переліку, як вимагало питання.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь правильно охоплює лабораторні 1 і 3 (MiniEdit, zebra, ONOS, OpenFlow, Open vSwitch) і чесно зазначає відсутність даних про лаб. 2 і 4, але пропускає багато елементів еталона: Containernet, vtysh, tcpdump/Wireshark, staticd, FRR/ospfd, ovs-ofctl, Docker-контейнери d1/d2 та VXLAN, а також не подає повного переліку, як вимагало питання."
+  }
+}

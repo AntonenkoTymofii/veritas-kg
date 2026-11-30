@@ -1,0 +1,12 @@
+{
+  "question": "h01",
+  "answer": "c270ad58c6",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь охоплює всі програмні засоби еталона з правильною прив'язкою до лабораторних і метою використання (Mininet/Containernet, MiniEdit, zebra, vtysh, staticd, tcpdump, Wireshark, ONOS, Open vSwitch, Docker, FRR, ospfd, ovs-ofctl); бракує лише явної згадки застосунку fwd, а MiniEdit у ЛР3 позначено як частково підтверджений і еталону не суперечить.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь охоплює всі програмні засоби еталона з правильною прив'язкою до лабораторних і метою використання (Mininet/Containernet, MiniEdit, zebra, vtysh, staticd, tcpdump, Wireshark, ONOS, Open vSwitch, Docker, FRR, ospfd, ovs-ofctl); бракує лише явної згадки застосунку fwd, а MiniEdit у ЛР3 позначено як частково підтверджений і еталону не суперечить."
+  }
+}

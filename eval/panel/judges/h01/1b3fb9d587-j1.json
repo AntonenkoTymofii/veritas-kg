@@ -1,0 +1,12 @@
+{
+  "question": "h01",
+  "answer": "1b3fb9d587",
+  "judge": "j1",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь правильно описує частину засобів лабораторних 1 і 3 (MiniEdit, Mininet, zebra, ONOS, OpenFlow, Open vSwitch), але пропускає Containernet/Docker, vtysh, staticd, tcpdump, Wireshark, FRR/ospfd, ovs-ofctl і повністю лабораторні 2 і 4, хоча суперечностей з еталоном не містить.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь правильно описує частину засобів лабораторних 1 і 3 (MiniEdit, Mininet, zebra, ONOS, OpenFlow, Open vSwitch), але пропускає Containernet/Docker, vtysh, staticd, tcpdump, Wireshark, FRR/ospfd, ovs-ofctl і повністю лабораторні 2 і 4, хоча суперечностей з еталоном не містить."
+  }
+}

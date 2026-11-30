@@ -1,0 +1,12 @@
+{
+  "question": "h01",
+  "answer": "1b3fb9d587",
+  "judge": "j2",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь частково правильно описує засоби лабораторних 1 і 3 (MiniEdit, Mininet, zebra, ONOS, Open vSwitch), але пропускає Containernet, vtysh і повністю лабораторні 2 та 4 із засобами захоплення пакетів і контейнерами, прямо зазначаючи неповноту переліку.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь частково правильно описує засоби лабораторних 1 і 3 (MiniEdit, Mininet, zebra, ONOS, Open vSwitch), але пропускає Containernet, vtysh і повністю лабораторні 2 та 4 із засобами захоплення пакетів і контейнерами, прямо зазначаючи неповноту переліку."
+  }
+}

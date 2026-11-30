@@ -1,0 +1,12 @@
+{
+  "question": "h03",
+  "answer": "868ed45bc8",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь містить усі топології з еталона, обидва переліки (типові та класифікацію МКМД) і всі прив'язки до суперкомп'ютерів (Frontier — Slingshot-11/Dragonfly, Fugaku — Tofu 6D тор/Tofu interconnect D, Cray C90 — Butterfly, Summit/Sierra/Tianhe-2 — Fat tree), а додаткові деталі (діаметр 3, перелік систем із Slingshot-11 та InfiniBand) еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь містить усі топології з еталона, обидва переліки (типові та класифікацію МКМД) і всі прив'язки до суперкомп'ютерів (Frontier — Slingshot-11/Dragonfly, Fugaku — Tofu 6D тор/Tofu interconnect D, Cray C90 — Butterfly, Summit/Sierra/Tianhe-2 — Fat tree), а додаткові деталі (діаметр 3, перелік систем із Slingshot-11 та InfiniBand) еталону не суперечать."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "question": "h03",
+  "answer": "942f08c573",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь передає суть еталона: перелічено топології, а також Frontier (Slingshot-11, Dragonfly), Fugaku (Tofu 6D тор), Cray C90 (Butterfly) і Summit, Sierra, Tianhe-2 (Fat tree); пропущено лише другорядну примітку про таблицю TOP500, а додана деталь про діаметр 3 еталону не суперечить.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь передає суть еталона: перелічено топології, а також Frontier (Slingshot-11, Dragonfly), Fugaku (Tofu 6D тор), Cray C90 (Butterfly) і Summit, Sierra, Tianhe-2 (Fat tree); пропущено лише другорядну примітку про таблицю TOP500, а додана деталь про діаметр 3 еталону не суперечить."
+  }
+}

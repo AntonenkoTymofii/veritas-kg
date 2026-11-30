@@ -1,0 +1,12 @@
+{
+  "question": "h03",
+  "answer": "942f08c573",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь передає всі топології та всі відповідності суперкомп'ютерів з еталона (Frontier, Fugaku, Cray C90, Summit, Sierra, Tianhe-2), пропущено лише другорядну згадку про таблицю TOP500, а додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь передає всі топології та всі відповідності суперкомп'ютерів з еталона (Frontier, Fugaku, Cray C90, Summit, Sierra, Tianhe-2), пропущено лише другорядну згадку про таблицю TOP500, а додаткові деталі еталону не суперечать."
+  }
+}

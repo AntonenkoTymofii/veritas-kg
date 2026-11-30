@@ -1,0 +1,12 @@
+{
+  "question": "h02",
+  "answer": "bf44300e36",
+  "judge": "j1",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": true, \"reason\": \"Відповідь правильно описує ПР2 і формули accuracy, precision, recall та support, але пропускає ПР3 (F1 > 0.93) і ПР4 (accuracy > 0.9939), не наводить формулу F1 і хибно стверджує, що порогів якості моделі немає, що суперечить еталону.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": true,
+    "reason": "Відповідь правильно описує ПР2 і формули accuracy, precision, recall та support, але пропускає ПР3 (F1 > 0.93) і ПР4 (accuracy > 0.9939), не наводить формулу F1 і хибно стверджує, що порогів якості моделі немає, що суперечить еталону."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "question": "h03",
+  "answer": "942f08c573",
+  "judge": "j3",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь охоплює всі топології з еталону, правильно вказує Cray C90 (метелик), Summit/Sierra/Tianhe-2 (товсте дерево), Frontier (Slingshot-11, Dragonfly) і Fugaku (Tofu 6D тор), але твердження про діаметр 3 у Frontier в еталоні відсутнє, а пропуск згадки, що для інших систем TOP500 названо лише мережі без топології, є дрібним.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь охоплює всі топології з еталону, правильно вказує Cray C90 (метелик), Summit/Sierra/Tianhe-2 (товсте дерево), Frontier (Slingshot-11, Dragonfly) і Fugaku (Tofu 6D тор), але твердження про діаметр 3 у Frontier в еталоні відсутнє, а пропуск згадки, що для інших систем TOP500 названо лише мережі без топології, є дрібним."
+  }
+}

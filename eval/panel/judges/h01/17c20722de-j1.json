@@ -1,0 +1,12 @@
+{
+  "question": "h01",
+  "answer": "17c20722de",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"The answer covers almost all tools from the reference with the correct labs and purposes (Containernet/Mininet, MiniEdit, zebra/vtysh, staticd, tcpdump/Wireshark, ONOS with OpenFlow and fwd, Open vSwitch, Docker d1/d2, FRR/ospfd, ovs-ofctl, Wireshark for VNI), with only minor omissions such as MiniEdit in Lab 2 and topology save/load, and nothing contradicts the reference.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "The answer covers almost all tools from the reference with the correct labs and purposes (Containernet/Mininet, MiniEdit, zebra/vtysh, staticd, tcpdump/Wireshark, ONOS with OpenFlow and fwd, Open vSwitch, Docker d1/d2, FRR/ospfd, ovs-ofctl, Wireshark for VNI), with only minor omissions such as MiniEdit in Lab 2 and topology save/load, and nothing contradicts the reference."
+  }
+}
