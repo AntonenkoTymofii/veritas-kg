@@ -1,0 +1,12 @@
+{
+  "question": "m15",
+  "answer": "b2c79e4d04",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь передає суть обох частин (selector і treatment відповідають полям відповідності та діям; flows1.txt і flows2.txt додаються в s1 і s2 командою ovs-ofctl add-flows і визначають теги VXLAN та пересилання), хоча не наводить прикладів дій, а додаткові деталі не суперечать еталону.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь передає суть обох частин (selector і treatment відповідають полям відповідності та діям; flows1.txt і flows2.txt додаються в s1 і s2 командою ovs-ofctl add-flows і визначають теги VXLAN та пересилання), хоча не наводить прикладів дій, а додаткові деталі не суперечать еталону."
+  }
+}

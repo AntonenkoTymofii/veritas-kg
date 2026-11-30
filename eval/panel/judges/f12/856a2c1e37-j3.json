@@ -1,0 +1,12 @@
+{
+  "question": "f12",
+  "answer": "856a2c1e37",
+  "judge": "j3",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь коректно визначає LER і LSR, а також називає три операції з мітками (push, pop, swap), що відповідає еталону; додаткові відомості про типи LSR не суперечать еталону.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь коректно визначає LER і LSR, а також називає три операції з мітками (push, pop, swap), що відповідає еталону; додаткові відомості про типи LSR не суперечать еталону."
+  }
+}

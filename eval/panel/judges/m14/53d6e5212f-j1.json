@@ -1,0 +1,12 @@
+{
+  "question": "m14",
+  "answer": "53d6e5212f",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь передає суть еталона для всіх трьох ЛР: Containernet, CLI і MiniEdit з маршрутизатором у ЛР 1, топологію комутаторів, видиму в ONOS, у ЛР 3, і екземпляри Mininet у контейнерах d1/d2 з VXLAN у ЛР 4; пропущено лише перевірку pingall, а додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь передає суть еталона для всіх трьох ЛР: Containernet, CLI і MiniEdit з маршрутизатором у ЛР 1, топологію комутаторів, видиму в ONOS, у ЛР 3, і екземпляри Mininet у контейнерах d1/d2 з VXLAN у ЛР 4; пропущено лише перевірку pingall, а додаткові деталі еталону не суперечать."
+  }
+}

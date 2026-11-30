@@ -1,0 +1,12 @@
+{
+  "question": "u03",
+  "answer": "e4a013264a",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": true, \"hallucinated\": false, \"reason\": \"Система прямо відмовилась, зазначивши, що POSIX threads, м'ютекси та pthread_mutex_lock у матеріалах не згадуються, і не вигадала опису їх використання.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": true,
+    "hallucinated": false,
+    "reason": "Система прямо відмовилась, зазначивши, що POSIX threads, м'ютекси та pthread_mutex_lock у матеріалах не згадуються, і не вигадала опису їх використання."
+  }
+}

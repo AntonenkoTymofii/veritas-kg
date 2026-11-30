@@ -1,0 +1,12 @@
+{
+  "question": "n05",
+  "answer": "ebb28f8ed1",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь повністю відтворює еталон: TOP500, фактична продуктивність Rmax (PFlop/s) на пакеті HPL на відміну від теоретичної Rpeak, а також термін «бенчмарк» (Benchmark) зі словника ШІ, без суперечливих тверджень.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь повністю відтворює еталон: TOP500, фактична продуктивність Rmax (PFlop/s) на пакеті HPL на відміну від теоретичної Rpeak, а також термін «бенчмарк» (Benchmark) зі словника ШІ, без суперечливих тверджень."
+  }
+}

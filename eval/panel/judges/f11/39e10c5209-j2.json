@@ -1,0 +1,12 @@
+{
+  "question": "f11",
+  "answer": "39e10c5209",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь повністю передає суть еталона (Mininet як віртуальний стенд-емулятор мережі та Containernet як форк із Docker-контейнерами в ролі хостів), а додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь повністю передає суть еталона (Mininet як віртуальний стенд-емулятор мережі та Containernet як форк із Docker-контейнерами в ролі хостів), а додаткові деталі еталону не суперечать."
+  }
+}

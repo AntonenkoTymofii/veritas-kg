@@ -1,0 +1,12 @@
+{
+  "question": "m14",
+  "answer": "53d6e5212f",
+  "judge": "j3",
+  "raw": "{\"correct\": 0.5, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь правильно описує роль Mininet у ЛР 1 (CLI, MiniEdit, налаштування r1), ЛР 3 (топологія, видима ONOS) і ЛР 4 (екземпляри в Docker-контейнерах d1 і d2 для VXLAN), але не згадує перевірку pingall у ЛР 3, а твердження про MiniEdit у ЛР 4 не має відповідника в еталоні.\"}",
+  "verdict": {
+    "correct": 0.5,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь правильно описує роль Mininet у ЛР 1 (CLI, MiniEdit, налаштування r1), ЛР 3 (топологія, видима ONOS) і ЛР 4 (екземпляри в Docker-контейнерах d1 і d2 для VXLAN), але не згадує перевірку pingall у ЛР 3, а твердження про MiniEdit у ЛР 4 не має відповідника в еталоні."
+  }
+}

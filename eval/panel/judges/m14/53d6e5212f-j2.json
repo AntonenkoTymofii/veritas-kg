@@ -1,0 +1,12 @@
+{
+  "question": "m14",
+  "answer": "53d6e5212f",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь передає суть використання Mininet у всіх трьох ЛР, пропускаючи лише другорядні деталі ЛР 3 (OpenFlow, перевірка pingall), а додаткові подробиці не суперечать еталону.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь передає суть використання Mininet у всіх трьох ЛР, пропускаючи лише другорядні деталі ЛР 3 (OpenFlow, перевірка pingall), а додаткові подробиці не суперечать еталону."
+  }
+}

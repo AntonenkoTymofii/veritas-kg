@@ -1,0 +1,12 @@
+{
+  "question": "n05",
+  "answer": "100c73ada5",
+  "judge": "j2",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь правильно називає Rmax (PFlop/s) на пакеті HPL на відміну від теоретичної Rpeak у TOP500 і поняття «бенчмарк», а додаткові деталі не суперечать еталону.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь правильно називає Rmax (PFlop/s) на пакеті HPL на відміну від теоретичної Rpeak у TOP500 і поняття «бенчмарк», а додаткові деталі не суперечать еталону."
+  }
+}

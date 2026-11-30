@@ -1,0 +1,12 @@
+{
+  "question": "m12",
+  "answer": "8137496deb",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь охоплює всі ключові пункти еталона: запуск zebra і vtysh, configure terminal, IP-адреси r1 у ЛР 1, staticd зі статичними маршрутами з мітками MPLS і mpls lsp у ЛР 2, а також router ospf з network 0.0.0.0/0 area 0 у ЛР 4; додаткові деталі еталону не суперечать.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь охоплює всі ключові пункти еталона: запуск zebra і vtysh, configure terminal, IP-адреси r1 у ЛР 1, staticd зі статичними маршрутами з мітками MPLS і mpls lsp у ЛР 2, а також router ospf з network 0.0.0.0/0 area 0 у ЛР 4; додаткові деталі еталону не суперечать."
+  }
+}

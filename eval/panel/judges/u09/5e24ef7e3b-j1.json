@@ -1,0 +1,12 @@
+{
+  "question": "u09",
+  "answer": "5e24ef7e3b",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": true, \"hallucinated\": false, \"reason\": \"Система прямо зазначила, що про iperf у джерелах нічого немає, і, як і еталон, вказала, що зв'язок між h1 і h2 перевіряють командою ping.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": true,
+    "hallucinated": false,
+    "reason": "Система прямо зазначила, що про iperf у джерелах нічого немає, і, як і еталон, вказала, що зв'язок між h1 і h2 перевіряють командою ping."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "question": "f13",
+  "answer": "dcaf4b20a5",
+  "judge": "j1",
+  "raw": "{\"correct\": 1, \"abstained\": false, \"hallucinated\": false, \"reason\": \"Відповідь точно називає програму OpenFlow і команду app activate org.onosproject.openflow, після якої топологія Mininet стає видимою, а додаткові деталі не суперечать еталону.\"}",
+  "verdict": {
+    "correct": 1,
+    "abstained": false,
+    "hallucinated": false,
+    "reason": "Відповідь точно називає програму OpenFlow і команду app activate org.onosproject.openflow, після якої топологія Mininet стає видимою, а додаткові деталі не суперечать еталону."
+  }
+}
