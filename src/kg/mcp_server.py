@@ -7,6 +7,7 @@
   get_source(chunk_id)      — текст фрагмента з файлом і сторінкою.
 Запису в базу сервер не має: усі запити йдуть у read-транзакціях (див. graph_read).
 """
+import threading
 from functools import lru_cache
 
 from mcp.server.mcpserver import MCPServer
@@ -14,6 +15,7 @@ from mcp.types import ToolAnnotations
 
 from kg import graph_read
 from kg.db import get_driver
+from kg.embed import embed
 
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True)
 
@@ -57,8 +59,21 @@ def get_source(chunk_id: str) -> dict:
     return graph_read.get_source(driver(), chunk_id)
 
 
+def warm_up() -> None:
+    """Завантажує модель ембедингів і підключається до Neo4j заздалегідь.
+
+    Без цього перший search_concepts чекає ~2 с на імпорт і завантаження моделі.
+    """
+    try:
+        embed(["прогрів"])
+        driver().verify_connectivity()
+    except Exception:
+        pass   # помилку покаже перший справжній запит
+
+
 def main() -> None:
-    """Точка входу для stdio-транспорту."""
+    """Точка входу для stdio-транспорту; прогрів іде у фоні, щоб не затримувати старт."""
+    threading.Thread(target=warm_up, daemon=True).start()
     server.run("stdio")
 
 

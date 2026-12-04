@@ -74,3 +74,11 @@ def test_stdio_roundtrip(driver):
     assert tools == {"search_concepts", "get_neighbors", "get_source"}
     payload = json.loads(result.content[0].text)
     assert payload["file"] == "Lab_3.pdf"
+
+
+def test_warm_up_loads_model_once(driver):
+    from kg import embed, mcp_server
+    mcp_server.warm_up()
+    assert embed._load.cache_info().currsize == 1          # модель уже в пам'яті
+    mcp_server.warm_up()
+    assert embed._load.cache_info().misses == 1            # другий прогрів не вантажить знову
