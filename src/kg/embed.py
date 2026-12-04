@@ -3,18 +3,26 @@
 Модель paraphrase-multilingual-MiniLM-L12-v2 (384 виміри) працює без GPU і
 без API-ключа та добре зіставляє українські й англійські терміни.
 """
+import threading
 from functools import lru_cache
 
 from kg import config
 
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 DIMENSIONS = 384
+_lock = threading.Lock()   # прогрів у фоні і перший запит не мають вантажити модель двічі
 
 
 @lru_cache
-def _model():
+def _load():
     from fastembed import TextEmbedding  # повільний імпорт: лише коли потрібно
     return TextEmbedding(MODEL_NAME, cache_dir=str(config.DATA / "models"))
+
+
+def _model():
+    """Модель ембедингів, завантажена один раз на процес."""
+    with _lock:
+        return _load()
 
 
 def embed(texts: list[str]) -> list[list[float]]:
