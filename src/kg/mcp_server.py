@@ -22,7 +22,7 @@ READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotent
 server = MCPServer(
     name="veritas-kg",
     instructions=(
-        "Граф знань навчальних матеріалів (курси ПЗКС, Системи ШІ, ПКВМ). "
+        "Граф знань навчальних матеріалів (курси ПЗКС, Системи ШІ, ПКВМ, Сталий інноваційний розвиток). "
         "Кожен факт має chunk_id джерела. Щоб цитувати, викликай get_source(chunk_id) "
         "і посилайся на файл і сторінку. Якщо в графі немає відповіді, так і скажи."
     ),
