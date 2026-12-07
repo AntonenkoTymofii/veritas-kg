@@ -36,7 +36,7 @@ data/raw ──ingest──► data/chunks ──extract (LLM)──► data/ext
 
 | Вузол | Що це | Властивості |
 | --- | --- | --- |
-| Course | дисципліна (ПЗКС, СШІ, ПКВМ) — з `corpus.yaml`, не з тексту | name, short_name |
+| Course | дисципліна (ПЗКС, СШІ, ПКВМ, СІР) — з `corpus.yaml`, не з тексту | name, short_name |
 | Topic | розділ / підрозділ лекції | name |
 | Concept | термін, який визначається або пояснюється | name, name_en, definition |
 | Lab | лабораторна / практична робота | name, number, goal |
